@@ -192,6 +192,25 @@ Maui.Page
 
         Maui.InfoDialog
         {
+            id: _cancelDialog
+            title: i18n("Save Changes")
+            Component.onCompleted: standardButton(Dialog.Apply).text = i18n("Save")
+            padding: 0
+            spacing: Maui.Style.space.small
+            width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+            height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+            Binding
+            {
+                target: _cancelDialog.contentItem
+                property: "rightPadding"
+                value: Maui.Style.contentMargins + _cancelDialog.contentItem.effectiveScrollBarWidth
+            }
+            Binding
+            {
+                target: _cancelDialog.footer
+                property: "padding"
+                value: Maui.Style.contentMargins
+            }
             template.iconSource: "dialog-warning"
             message: i18n("Before closing the editor, do you want to save the changes made to the image or discard them? Pick cancel to return to the editor.")
             standardButtons: Dialog.Apply | Dialog.Discard | Dialog.Cancel

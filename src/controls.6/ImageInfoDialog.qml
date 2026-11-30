@@ -103,6 +103,22 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _editTagDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding
+        {
+            target: _editTagDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _editTagDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding
+        {
+            target: _editTagDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         property alias key : _keyField.text
         property alias value : _valueField.text
 
@@ -111,16 +127,20 @@ Maui.PopupPage
 
         standardButtons: Dialog.Save | Dialog.Cancel
 
-        TextField
+        Maui.TextField
         {
             id: _keyField
+            Maui.Controls.title: i18nd("mauikitimagetools", "Tag key")
+            Maui.Controls.subtitle: i18nd("mauikitimagetools", "Exif identifier of the tag to edit.")
             Layout.fillWidth: true
             placeholderText: i18nd("mauikitimagetools","Tag key")
         }
 
-        TextField
+        Maui.TextField
         {
             id: _valueField
+            Maui.Controls.title: i18nd("mauikitimagetools", "Tag value")
+            Maui.Controls.subtitle: i18nd("mauikitimagetools", "Text to store in this tag.")
             Layout.fillWidth: true
             placeholderText: i18nd("mauikitimagetools","Tag value")
         }
@@ -153,6 +173,22 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _removeTagDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding
+        {
+            target: _removeTagDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _removeTagDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding
+        {
+            target: _removeTagDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
         property string key
         property string value
 
@@ -189,16 +225,41 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _commentDialog
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding
+        {
+            target: _commentDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _commentDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding
+        {
+            target: _commentDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
 
         title: i18n ("Comment")
 
-        TextArea
+        Maui.SectionItem
         {
-            id: _commentArea
             Layout.fillWidth: true
-            Layout.preferredHeight: 200
+            flat: true
+            leftPadding: 0
+            rightPadding: 0
+            label1.text: i18n("Comment")
+            label2.text: i18nd("mauikitimagetools", "Text stored in the image's Exif metadata.")
+            label2.wrapMode: Text.Wrap
 
-            text: _infoModel.exifComment
+            TextArea
+            {
+                id: _commentArea
+                Layout.fillWidth: true
+                text: _infoModel.exifComment
+            }
         }
 
         standardButtons: Dialog.Save | Dialog.Cancel
@@ -214,6 +275,23 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _gpsTagDialog
+        Component.onCompleted: standardButton(Dialog.Save).enabled = Qt.binding(() => _lat.acceptableInput && _lon.acceptableInput)
+        padding: 0
+        spacing: Maui.Style.space.small
+        width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
+        height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        Binding
+        {
+            target: _gpsTagDialog.contentItem
+            property: "rightPadding"
+            value: Maui.Style.contentMargins + _gpsTagDialog.contentItem.effectiveScrollBarWidth
+        }
+        Binding
+        {
+            target: _gpsTagDialog.footer
+            property: "padding"
+            value: Maui.Style.contentMargins
+        }
 
         title: i18n ("GPS")
 
@@ -222,6 +300,10 @@ Maui.PopupPage
         Maui.TextField
         {
             id: _lat
+            inputMethodHints: Qt.ImhFormattedNumbersOnly
+            Maui.Controls.status: acceptableInput ? Maui.Controls.Normal : Maui.Controls.Negative
+            Maui.Controls.subtitle: acceptableInput ? i18nd("mauikitimagetools", "North-south coordinate, in decimal degrees.")
+                : i18nd("mauikitimagetools", "Enter a decimal number.")
             text: _infoModel.lat
             Maui.Controls.title: placeholderText
             placeholderText: i18n("Latitude")
@@ -235,6 +317,10 @@ Maui.PopupPage
         Maui.TextField
         {
             id: _lon
+            inputMethodHints: Qt.ImhFormattedNumbersOnly
+            Maui.Controls.status: acceptableInput ? Maui.Controls.Normal : Maui.Controls.Negative
+            Maui.Controls.subtitle: acceptableInput ? i18nd("mauikitimagetools", "East-west coordinate, in decimal degrees.")
+                : i18nd("mauikitimagetools", "Enter a decimal number.")
             placeholderText: i18n("Longitude")
             Maui.Controls.title: placeholderText
 
