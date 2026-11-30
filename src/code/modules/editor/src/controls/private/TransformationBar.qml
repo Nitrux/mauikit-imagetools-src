@@ -133,517 +133,582 @@ ScrollView
         width: control.availableWidth
         spacing: Maui.Style.space.medium
 
-        Maui.SectionGroup
+        Rectangle
         {
             Layout.fillWidth: true
-            template.visible: false
+            color: Maui.Theme.alternateBackgroundColor
+            radius: Maui.Style.radiusV
+            border.color: Maui.Theme.backgroundColor
+            border.width: 1
+            implicitHeight: _transformLayout.implicitHeight + Maui.Style.contentMargins * 2
 
-            Maui.SectionHeader
+            ColumnLayout
             {
-                Layout.fillWidth: true
-                text1: i18nd("mauikitimagetools", "Transform")
-                text2: i18nd("mauikitimagetools", "Change the image perspective")
-            }
-            background: Rectangle
-            {
-                color: Maui.Theme.backgroundColor
-                radius: Maui.Style.radiusV
-                border.color: Maui.Theme.alternateBackgroundColor
-            }
+                id: _transformLayout
+                anchors.fill: parent
+                anchors.margins: Maui.Style.contentMargins
+                spacing: Maui.Style.space.small
 
-            Maui.FlexSectionItem
-            {
-                label1.text: i18nd("mauikitimagetools", "Straighten")
-                label2.text: i18nd("mauikitimagetools", "Rotate the image to level it")
-
-                Slider
+                Maui.SectionHeader
                 {
-                    id: _straightenSlider
                     Layout.fillWidth: true
-                    Layout.minimumWidth: Maui.Style.units.gridUnit * 10
-                    Layout.maximumWidth: Maui.Style.units.gridUnit * 20
-                    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                    from: -45
-                    to: 45
-                    stepSize: 1
-                    value: editor ? editor.straighten : 0
-                    snapMode: Slider.SnapAlways
-                    property bool committingTransform: false
-
-                    onPressedChanged:
-                    {
-                        if (pressed || committingTransform)
-                            return
-
-                        const angle = Math.round(value)
-                        committingTransform = true
-                        editor.transform(0, angle)
-                        value = editor.straighten
-                        committingTransform = false
-                    }
+                    text1: i18nd("mauikitimagetools", "Transform")
+                    text2: i18nd("mauikitimagetools", "Change the image perspective.")
+                    label2.wrapMode: Text.Wrap
                 }
 
-                ToolButton
+                Maui.FlexSectionItem
                 {
-                    Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                    text: Math.round(_straightenSlider.value)
-                    display: ToolButton.TextOnly
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    onClicked: {}
-                    background: Rectangle
-                    {
-                        color: Maui.Theme.alternateBackgroundColor
-                        radius: Maui.Style.radiusV
-                    }
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                label1.text: i18nd("mauikitimagetools", "Horizontal")
-                label2.text: i18nd("mauikitimagetools", "Adjust the horizontal perspective")
-
-                Slider
-                {
-                    id: _horizontalSlider
                     Layout.fillWidth: true
-                    Layout.minimumWidth: Maui.Style.units.gridUnit * 10
-                    Layout.maximumWidth: Maui.Style.units.gridUnit * 20
-                    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                    from: -45
-                    to: 45
-                    stepSize: 1
-                    value: editor ? editor.horizontal : 0
-                    snapMode: Slider.SnapAlways
-                    property bool committingTransform: false
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Straighten")
+                    label2.text: i18nd("mauikitimagetools", "Rotate the image to level it")
 
-                    onPressedChanged:
+                    Slider
                     {
-                        if (pressed || committingTransform)
-                            return
+                        id: _straightenSlider
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: Maui.Style.units.gridUnit * 10
+                        Layout.maximumWidth: Maui.Style.units.gridUnit * 20
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                        from: -45
+                        to: 45
+                        stepSize: 1
+                        value: editor ? editor.straighten : 0
+                        snapMode: Slider.SnapAlways
+                        property bool committingTransform: false
 
-                        const angle = Math.round(value)
-                        committingTransform = true
-                        editor.transform(1, angle)
-                        value = editor.horizontal
-                        committingTransform = false
+                        onPressedChanged:
+                        {
+                            if (pressed || committingTransform)
+                                return
+
+                            const angle = Math.round(value)
+                            committingTransform = true
+                            editor.transform(0, angle)
+                            value = editor.straighten
+                            committingTransform = false
+                        }
+                    }
+
+                    ToolButton
+                    {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                        text: Math.round(_straightenSlider.value)
+                        display: ToolButton.TextOnly
+                        font.bold: true
+                        font.pointSize: Maui.Style.fontSizes.small
+                        onClicked: {}
+                        background: Rectangle
+                        {
+                            color: Maui.Theme.alternateBackgroundColor
+                            radius: Maui.Style.radiusV
+                        }
                     }
                 }
 
-                ToolButton
+                Maui.FlexSectionItem
                 {
-                    Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                    text: Math.round(_horizontalSlider.value)
-                    display: ToolButton.TextOnly
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    onClicked: {}
-                    background: Rectangle
-                    {
-                        color: Maui.Theme.alternateBackgroundColor
-                        radius: Maui.Style.radiusV
-                    }
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                label1.text: i18nd("mauikitimagetools", "Vertical")
-                label2.text: i18nd("mauikitimagetools", "Adjust the vertical perspective")
-
-                Slider
-                {
-                    id: _verticalSlider
                     Layout.fillWidth: true
-                    Layout.minimumWidth: Maui.Style.units.gridUnit * 10
-                    Layout.maximumWidth: Maui.Style.units.gridUnit * 20
-                    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                    from: -45
-                    to: 45
-                    stepSize: 1
-                    value: editor ? editor.vertical : 0
-                    snapMode: Slider.SnapAlways
-                    property bool committingTransform: false
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Horizontal")
+                    label2.text: i18nd("mauikitimagetools", "Adjust the horizontal perspective")
 
-                    onPressedChanged:
+                    Slider
                     {
-                        if (pressed || committingTransform)
-                            return
+                        id: _horizontalSlider
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: Maui.Style.units.gridUnit * 10
+                        Layout.maximumWidth: Maui.Style.units.gridUnit * 20
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                        from: -45
+                        to: 45
+                        stepSize: 1
+                        value: editor ? editor.horizontal : 0
+                        snapMode: Slider.SnapAlways
+                        property bool committingTransform: false
 
-                        const angle = Math.round(value)
-                        committingTransform = true
-                        editor.transform(2, angle)
-                        value = editor.vertical
-                        committingTransform = false
+                        onPressedChanged:
+                        {
+                            if (pressed || committingTransform)
+                                return
+
+                            const angle = Math.round(value)
+                            committingTransform = true
+                            editor.transform(1, angle)
+                            value = editor.horizontal
+                            committingTransform = false
+                        }
+                    }
+
+                    ToolButton
+                    {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                        text: Math.round(_horizontalSlider.value)
+                        display: ToolButton.TextOnly
+                        font.bold: true
+                        font.pointSize: Maui.Style.fontSizes.small
+                        onClicked: {}
+                        background: Rectangle
+                        {
+                            color: Maui.Theme.alternateBackgroundColor
+                            radius: Maui.Style.radiusV
+                        }
                     }
                 }
 
-                ToolButton
+                Maui.FlexSectionItem
                 {
-                    Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                    text: Math.round(_verticalSlider.value)
-                    display: ToolButton.TextOnly
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    onClicked: {}
-                    background: Rectangle
+                    Layout.fillWidth: true
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Vertical")
+                    label2.text: i18nd("mauikitimagetools", "Adjust the vertical perspective")
+
+                    Slider
                     {
-                        color: Maui.Theme.alternateBackgroundColor
-                        radius: Maui.Style.radiusV
+                        id: _verticalSlider
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: Maui.Style.units.gridUnit * 10
+                        Layout.maximumWidth: Maui.Style.units.gridUnit * 20
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                        from: -45
+                        to: 45
+                        stepSize: 1
+                        value: editor ? editor.vertical : 0
+                        snapMode: Slider.SnapAlways
+                        property bool committingTransform: false
+
+                        onPressedChanged:
+                        {
+                            if (pressed || committingTransform)
+                                return
+
+                            const angle = Math.round(value)
+                            committingTransform = true
+                            editor.transform(2, angle)
+                            value = editor.vertical
+                            committingTransform = false
+                        }
+                    }
+
+                    ToolButton
+                    {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                        text: Math.round(_verticalSlider.value)
+                        display: ToolButton.TextOnly
+                        font.bold: true
+                        font.pointSize: Maui.Style.fontSizes.small
+                        onClicked: {}
+                        background: Rectangle
+                        {
+                            color: Maui.Theme.alternateBackgroundColor
+                            radius: Maui.Style.radiusV
+                        }
                     }
                 }
             }
         }
 
-        Maui.SectionGroup
+        Rectangle
         {
             Layout.fillWidth: true
-            template.visible: false
+            color: Maui.Theme.alternateBackgroundColor
+            radius: Maui.Style.radiusV
+            border.color: Maui.Theme.backgroundColor
+            border.width: 1
+            implicitHeight: _lightingLayout.implicitHeight + Maui.Style.contentMargins * 2
 
-            Maui.SectionHeader
+            ColumnLayout
             {
-                Layout.fillWidth: true
-                text1: i18nd("mauikitimagetools", "Lighting")
-                text2: i18nd("mauikitimagetools", "Adjust the light and tonal range")
-            }
-            background: Rectangle
-            {
-                color: Maui.Theme.backgroundColor
-                radius: Maui.Style.radiusV
-                border.color: Maui.Theme.alternateBackgroundColor
-            }
+                id: _lightingLayout
+                anchors.fill: parent
+                anchors.margins: Maui.Style.contentMargins
+                spacing: Maui.Style.space.small
 
-            Repeater
-            {
-                model: [
-                    { key: "exposure", title: i18nd("mauikitimagetools", "Exposure"), description: i18nd("mauikitimagetools", "Adjust the overall lightness"), from: -100, to: 100 },
-                    { key: "brilliance", title: i18nd("mauikitimagetools", "Brilliance"), description: i18nd("mauikitimagetools", "Recover detail and light"), from: -100, to: 100 },
-                    { key: "highlights", title: i18nd("mauikitimagetools", "Highlights"), description: i18nd("mauikitimagetools", "Adjust the brightest areas"), from: -100, to: 100 },
-                    { key: "shadows", title: i18nd("mauikitimagetools", "Shadows"), description: i18nd("mauikitimagetools", "Adjust the darkest areas"), from: -100, to: 100 },
-                    { key: "brightness", title: i18nd("mauikitimagetools", "Brightness"), description: i18nd("mauikitimagetools", "Adjust the image brightness"), from: -255, to: 255 },
-                    { key: "contrast", title: i18nd("mauikitimagetools", "Contrast"), description: i18nd("mauikitimagetools", "Adjust the difference between light and dark"), from: -100, to: 100 },
-                    { key: "blackPoint", title: i18nd("mauikitimagetools", "Black Point"), description: i18nd("mauikitimagetools", "Set the darkest image values"), from: -100, to: 100 }
-                ]
-
-                delegate: Maui.FlexSectionItem
+                Maui.SectionHeader
                 {
-                    required property var modelData
-                    label1.text: modelData.title
-                    label2.text: modelData.description
-
-                    Slider
-                    {
-                        id: _adjustmentSlider
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: Maui.Style.units.gridUnit * 10
-                        Layout.maximumWidth: Maui.Style.units.gridUnit * 20
-                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                        from: modelData.from
-                        to: modelData.to
-                        stepSize: 1
-                        value: control.adjustmentValue(modelData.key)
-                        snapMode: Slider.SnapAlways
-                        onValueChanged:
-                        {
-                            if (pressed)
-                                control.setAdjustmentValue(modelData.key, value)
-                        }
-                    }
-                    ToolButton
-                {
-                    Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                    text: Math.round(_adjustmentSlider.value)
-                    display: ToolButton.TextOnly
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    onClicked: {}
-                    background: Rectangle
-                    {
-                        color: Maui.Theme.alternateBackgroundColor
-                        radius: Maui.Style.radiusV
-                    }
-                }
-                }
-            }
-        }
-
-        Maui.SectionGroup
-        {
-            Layout.fillWidth: true
-            template.visible: false
-
-            Maui.SectionHeader
-            {
-                Layout.fillWidth: true
-                text1: i18nd("mauikitimagetools", "Color")
-                text2: i18nd("mauikitimagetools", "Adjust color and tone")
-            }
-            background: Rectangle
-            {
-                color: Maui.Theme.backgroundColor
-                radius: Maui.Style.radiusV
-                border.color: Maui.Theme.alternateBackgroundColor
-            }
-
-            Repeater
-            {
-                model: [
-                    { key: "saturation", title: i18nd("mauikitimagetools", "Saturation"), description: i18nd("mauikitimagetools", "Adjust color intensity"), from: -100, to: 100 },
-                    { key: "vibrance", title: i18nd("mauikitimagetools", "Vibrance"), description: i18nd("mauikitimagetools", "Adjust muted color intensity"), from: -100, to: 100 },
-                    { key: "warmth", title: i18nd("mauikitimagetools", "Warmth"), description: i18nd("mauikitimagetools", "Adjust the warm or cool tone"), from: -100, to: 100 },
-                    { key: "tint", title: i18nd("mauikitimagetools", "Tint"), description: i18nd("mauikitimagetools", "Adjust the green and magenta balance"), from: -100, to: 100 },
-                    { key: "hue", title: i18nd("mauikitimagetools", "Hue"), description: i18nd("mauikitimagetools", "Shift the color hue"), from: 0, to: 180 },
-                    { key: "gamma", title: i18nd("mauikitimagetools", "Gamma"), description: i18nd("mauikitimagetools", "Adjust midtone luminance"), from: -100, to: 100 }
-                ]
-
-                delegate: Maui.FlexSectionItem
-                {
-                    required property var modelData
-                    label1.text: modelData.title
-                    label2.text: modelData.description
-
-                    Slider
-                    {
-                        id: _adjustmentSlider
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: Maui.Style.units.gridUnit * 10
-                        Layout.maximumWidth: Maui.Style.units.gridUnit * 20
-                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                        from: modelData.from
-                        to: modelData.to
-                        stepSize: 1
-                        value: control.adjustmentValue(modelData.key)
-                        snapMode: Slider.SnapAlways
-                        onValueChanged:
-                        {
-                            if (pressed)
-                                control.setAdjustmentValue(modelData.key, value)
-                        }
-                    }
-                    ToolButton
-                {
-                    Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                    text: Math.round(_adjustmentSlider.value)
-                    display: ToolButton.TextOnly
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    onClicked: {}
-                    background: Rectangle
-                    {
-                        color: Maui.Theme.alternateBackgroundColor
-                        radius: Maui.Style.radiusV
-                    }
-                }
-                }
-            }
-
-            Maui.FlexSectionItem
-            {
-                label1.text: i18nd("mauikitimagetools", "Color Preset")
-                label2.text: i18nd("mauikitimagetools", "Apply a predefined color treatment")
-
-                ComboBox
-                {
-                    id: _presetComboBox
-                    property bool applyingPreset: false
                     Layout.fillWidth: true
-                    Layout.preferredWidth: Maui.Style.units.gridUnit * 20 + Maui.Style.space.small + Maui.Style.units.gridUnit * 4
-                    Layout.maximumWidth: Layout.preferredWidth
-                    Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                    currentIndex: -1
-                    displayText: currentIndex < 0 ? i18nd("mauikitimagetools", "Select a color preset") : currentText
+                    text1: i18nd("mauikitimagetools", "Lighting")
+                    text2: i18nd("mauikitimagetools", "Adjust the light and tonal range.")
+                    label2.wrapMode: Text.Wrap
+                }
+
+                Repeater
+                {
                     model: [
-                        i18nd("mauikitimagetools", "Noir"),
-                        i18nd("mauikitimagetools", "Mono"),
-                        i18nd("mauikitimagetools", "Focus"),
-                        i18nd("mauikitimagetools", "Luna"),
-                        i18nd("mauikitimagetools", "Valencia"),
-                        i18nd("mauikitimagetools", "Juno"),
-                        i18nd("mauikitimagetools", "Gingham"),
-                        i18nd("mauikitimagetools", "Lark"),
-                        i18nd("mauikitimagetools", "Aden")
+                        { key: "exposure", title: i18nd("mauikitimagetools", "Exposure"), description: i18nd("mauikitimagetools", "Adjust the overall lightness"), from: -100, to: 100 },
+                        { key: "brilliance", title: i18nd("mauikitimagetools", "Brilliance"), description: i18nd("mauikitimagetools", "Recover detail and light"), from: -100, to: 100 },
+                        { key: "highlights", title: i18nd("mauikitimagetools", "Highlights"), description: i18nd("mauikitimagetools", "Adjust the brightest areas"), from: -100, to: 100 },
+                        { key: "shadows", title: i18nd("mauikitimagetools", "Shadows"), description: i18nd("mauikitimagetools", "Adjust the darkest areas"), from: -100, to: 100 },
+                        { key: "brightness", title: i18nd("mauikitimagetools", "Brightness"), description: i18nd("mauikitimagetools", "Adjust the image brightness"), from: -255, to: 255 },
+                        { key: "contrast", title: i18nd("mauikitimagetools", "Contrast"), description: i18nd("mauikitimagetools", "Adjust the difference between light and dark"), from: -100, to: 100 },
+                        { key: "blackPoint", title: i18nd("mauikitimagetools", "Black Point"), description: i18nd("mauikitimagetools", "Set the darkest image values"), from: -100, to: 100 }
                     ]
-                    onActivated: function(index)
+
+                    delegate: Maui.FlexSectionItem
                     {
-                        applyingPreset = true
-                        editor.applyColorPreset(control.presetKeys[index])
-                        applyingPreset = false
-                    }
-                }
-            }
-        }
-
-        Maui.SectionGroup
-        {
-            Layout.fillWidth: true
-            template.visible: false
-
-            Maui.SectionHeader
-            {
-                Layout.fillWidth: true
-                text1: i18nd("mauikitimagetools", "Detail")
-                text2: i18nd("mauikitimagetools", "Refine image definition and edges")
-            }
-            background: Rectangle
-            {
-                color: Maui.Theme.backgroundColor
-                radius: Maui.Style.radiusV
-                border.color: Maui.Theme.alternateBackgroundColor
-            }
-
-            Repeater
-            {
-                model: [
-                    { key: "sharpness", title: i18nd("mauikitimagetools", "Sharpness"), description: i18nd("mauikitimagetools", "Enhance edge definition"), from: 0, to: 100 },
-                    { key: "definition", title: i18nd("mauikitimagetools", "Definition"), description: i18nd("mauikitimagetools", "Enhance fine image detail"), from: 0, to: 100 },
-                    { key: "noiseReduction", title: i18nd("mauikitimagetools", "Noise Reduction"), description: i18nd("mauikitimagetools", "Reduce image noise"), from: 0, to: 100 },
-                    { key: "vignette", title: i18nd("mauikitimagetools", "Vignette"), description: i18nd("mauikitimagetools", "Darken or lighten the edges"), from: -100, to: 100 },
-                    { key: "threshold", title: i18nd("mauikitimagetools", "Threshold"), description: i18nd("mauikitimagetools", "Set the black and white threshold"), from: 0, to: 180 },
-                    { key: "gaussianBlur", title: i18nd("mauikitimagetools", "Gaussian Blur"), description: i18nd("mauikitimagetools", "Soften the image"), from: 0, to: 100 }
-                ]
-
-                delegate: Maui.FlexSectionItem
-                {
-                    required property var modelData
-                    label1.text: modelData.title
-                    label2.text: modelData.description
-
-                    Slider
-                    {
-                        id: _adjustmentSlider
                         Layout.fillWidth: true
-                        Layout.minimumWidth: Maui.Style.units.gridUnit * 10
-                        Layout.maximumWidth: Maui.Style.units.gridUnit * 20
-                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
-                        from: modelData.from
-                        to: modelData.to
-                        stepSize: 1
-                        value: control.adjustmentValue(modelData.key)
-                        snapMode: Slider.SnapAlways
-                        onValueChanged:
+                        flat: true
+                        label2.wrapMode: Text.Wrap
+                        required property var modelData
+                        label1.text: modelData.title
+                        label2.text: modelData.description
+
+                        Slider
                         {
-                            if (pressed)
-                                control.setAdjustmentValue(modelData.key, value)
+                            id: _adjustmentSlider
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: Maui.Style.units.gridUnit * 10
+                            Layout.maximumWidth: Maui.Style.units.gridUnit * 20
+                            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                            from: modelData.from
+                            to: modelData.to
+                            stepSize: 1
+                            value: control.adjustmentValue(modelData.key)
+                            snapMode: Slider.SnapAlways
+                            onValueChanged:
+                            {
+                                if (pressed)
+                                    control.setAdjustmentValue(modelData.key, value)
+                            }
+                        }
+                        ToolButton
+                    {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                        text: Math.round(_adjustmentSlider.value)
+                        display: ToolButton.TextOnly
+                        font.bold: true
+                        font.pointSize: Maui.Style.fontSizes.small
+                        onClicked: {}
+                        background: Rectangle
+                        {
+                            color: Maui.Theme.alternateBackgroundColor
+                            radius: Maui.Style.radiusV
                         }
                     }
-                    ToolButton
-                {
-                    Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
-                    text: Math.round(_adjustmentSlider.value)
-                    display: ToolButton.TextOnly
-                    font.bold: true
-                    font.pointSize: Maui.Style.fontSizes.small
-                    onClicked: {}
-                    background: Rectangle
-                    {
-                        color: Maui.Theme.alternateBackgroundColor
-                        radius: Maui.Style.radiusV
                     }
-                }
                 }
             }
         }
 
-        Maui.SectionGroup
+        Rectangle
         {
             Layout.fillWidth: true
-            template.visible: false
+            color: Maui.Theme.alternateBackgroundColor
+            radius: Maui.Style.radiusV
+            border.color: Maui.Theme.backgroundColor
+            border.width: 1
+            implicitHeight: _colorLayout.implicitHeight + Maui.Style.contentMargins * 2
 
-            Maui.SectionHeader
+            ColumnLayout
             {
-                Layout.fillWidth: true
-                text1: i18nd("mauikitimagetools", "Effects")
-                text2: i18nd("mauikitimagetools", "Additional image effects")
-            }
-            background: Rectangle
-            {
-                color: Maui.Theme.backgroundColor
-                radius: Maui.Style.radiusV
-                border.color: Maui.Theme.alternateBackgroundColor
-            }
+                id: _colorLayout
+                anchors.fill: parent
+                anchors.margins: Maui.Style.contentMargins
+                spacing: Maui.Style.space.small
 
-            Maui.FlexSectionItem
-            {
-                label1.text: i18nd("mauikitimagetools", "Grayscale")
-                label2.text: i18nd("mauikitimagetools", "Convert the image to grayscale")
-
-                Switch
+                Maui.SectionHeader
                 {
-                    id: _grayscaleSwitch
-                    property bool effectApplied: false
-                    property bool applyingEffect: false
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    onClicked:
+                    Layout.fillWidth: true
+                    text1: i18nd("mauikitimagetools", "Color")
+                    text2: i18nd("mauikitimagetools", "Adjust color and tone.")
+                    label2.wrapMode: Text.Wrap
+                }
+
+                Repeater
+                {
+                    model: [
+                        { key: "saturation", title: i18nd("mauikitimagetools", "Saturation"), description: i18nd("mauikitimagetools", "Adjust color intensity"), from: -100, to: 100 },
+                        { key: "vibrance", title: i18nd("mauikitimagetools", "Vibrance"), description: i18nd("mauikitimagetools", "Adjust muted color intensity"), from: -100, to: 100 },
+                        { key: "warmth", title: i18nd("mauikitimagetools", "Warmth"), description: i18nd("mauikitimagetools", "Adjust the warm or cool tone"), from: -100, to: 100 },
+                        { key: "tint", title: i18nd("mauikitimagetools", "Tint"), description: i18nd("mauikitimagetools", "Adjust the green and magenta balance"), from: -100, to: 100 },
+                        { key: "hue", title: i18nd("mauikitimagetools", "Hue"), description: i18nd("mauikitimagetools", "Shift the color hue"), from: 0, to: 180 },
+                        { key: "gamma", title: i18nd("mauikitimagetools", "Gamma"), description: i18nd("mauikitimagetools", "Adjust midtone luminance"), from: -100, to: 100 }
+                    ]
+
+                    delegate: Maui.FlexSectionItem
                     {
-                        if (checked)
+                        Layout.fillWidth: true
+                        flat: true
+                        label2.wrapMode: Text.Wrap
+                        required property var modelData
+                        label1.text: modelData.title
+                        label2.text: modelData.description
+
+                        Slider
                         {
-                            applyingEffect = true
-                            editor.toGray()
-                            applyingEffect = false
-                            effectApplied = true
+                            id: _adjustmentSlider
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: Maui.Style.units.gridUnit * 10
+                            Layout.maximumWidth: Maui.Style.units.gridUnit * 20
+                            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                            from: modelData.from
+                            to: modelData.to
+                            stepSize: 1
+                            value: control.adjustmentValue(modelData.key)
+                            snapMode: Slider.SnapAlways
+                            onValueChanged:
+                            {
+                                if (pressed)
+                                    control.setAdjustmentValue(modelData.key, value)
+                            }
                         }
-                        else if (!checked && effectApplied)
+                        ToolButton
+                    {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                        text: Math.round(_adjustmentSlider.value)
+                        display: ToolButton.TextOnly
+                        font.bold: true
+                        font.pointSize: Maui.Style.fontSizes.small
+                        onClicked: {}
+                        background: Rectangle
                         {
-                            applyingEffect = true
-                            editor.undo()
-                            applyingEffect = false
-                            effectApplied = false
+                            color: Maui.Theme.alternateBackgroundColor
+                            radius: Maui.Style.radiusV
+                        }
+                    }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Color Preset")
+                    label2.text: i18nd("mauikitimagetools", "Apply a predefined color treatment")
+
+                    ComboBox
+                    {
+                        id: _presetComboBox
+                        property bool applyingPreset: false
+                        Layout.fillWidth: true
+                        Layout.preferredWidth: Maui.Style.units.gridUnit * 20 + Maui.Style.space.small + Maui.Style.units.gridUnit * 4
+                        Layout.maximumWidth: Layout.preferredWidth
+                        Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                        currentIndex: -1
+                        displayText: currentIndex < 0 ? i18nd("mauikitimagetools", "Select a color preset") : currentText
+                        model: [
+                            i18nd("mauikitimagetools", "Noir"),
+                            i18nd("mauikitimagetools", "Mono"),
+                            i18nd("mauikitimagetools", "Focus"),
+                            i18nd("mauikitimagetools", "Luna"),
+                            i18nd("mauikitimagetools", "Valencia"),
+                            i18nd("mauikitimagetools", "Juno"),
+                            i18nd("mauikitimagetools", "Gingham"),
+                            i18nd("mauikitimagetools", "Lark"),
+                            i18nd("mauikitimagetools", "Aden")
+                        ]
+                        onActivated: function(index)
+                        {
+                            applyingPreset = true
+                            editor.applyColorPreset(control.presetKeys[index])
+                            applyingPreset = false
                         }
                     }
                 }
             }
+        }
 
-            Maui.FlexSectionItem
+        Rectangle
+        {
+            Layout.fillWidth: true
+            color: Maui.Theme.alternateBackgroundColor
+            radius: Maui.Style.radiusV
+            border.color: Maui.Theme.backgroundColor
+            border.width: 1
+            implicitHeight: _detailLayout.implicitHeight + Maui.Style.contentMargins * 2
+
+            ColumnLayout
             {
-                label1.text: i18nd("mauikitimagetools", "Black and White")
-                label2.text: i18nd("mauikitimagetools", "Convert the image to black and white")
+                id: _detailLayout
+                anchors.fill: parent
+                anchors.margins: Maui.Style.contentMargins
+                spacing: Maui.Style.space.small
 
-                Switch
+                Maui.SectionHeader
                 {
-                    id: _blackWhiteSwitch
-                    property bool effectApplied: false
-                    property bool applyingEffect: false
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    onClicked:
+                    Layout.fillWidth: true
+                    text1: i18nd("mauikitimagetools", "Detail")
+                    text2: i18nd("mauikitimagetools", "Refine image definition and edges.")
+                    label2.wrapMode: Text.Wrap
+                }
+
+                Repeater
+                {
+                    model: [
+                        { key: "sharpness", title: i18nd("mauikitimagetools", "Sharpness"), description: i18nd("mauikitimagetools", "Enhance edge definition"), from: 0, to: 100 },
+                        { key: "definition", title: i18nd("mauikitimagetools", "Definition"), description: i18nd("mauikitimagetools", "Enhance fine image detail"), from: 0, to: 100 },
+                        { key: "noiseReduction", title: i18nd("mauikitimagetools", "Noise Reduction"), description: i18nd("mauikitimagetools", "Reduce image noise"), from: 0, to: 100 },
+                        { key: "vignette", title: i18nd("mauikitimagetools", "Vignette"), description: i18nd("mauikitimagetools", "Darken or lighten the edges"), from: -100, to: 100 },
+                        { key: "threshold", title: i18nd("mauikitimagetools", "Threshold"), description: i18nd("mauikitimagetools", "Set the black and white threshold"), from: 0, to: 180 },
+                        { key: "gaussianBlur", title: i18nd("mauikitimagetools", "Gaussian Blur"), description: i18nd("mauikitimagetools", "Soften the image"), from: 0, to: 100 }
+                    ]
+
+                    delegate: Maui.FlexSectionItem
                     {
-                        if (checked)
+                        Layout.fillWidth: true
+                        flat: true
+                        label2.wrapMode: Text.Wrap
+                        required property var modelData
+                        label1.text: modelData.title
+                        label2.text: modelData.description
+
+                        Slider
                         {
-                            applyingEffect = true
-                            editor.toBW()
-                            applyingEffect = false
-                            effectApplied = true
+                            id: _adjustmentSlider
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: Maui.Style.units.gridUnit * 10
+                            Layout.maximumWidth: Maui.Style.units.gridUnit * 20
+                            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
+                            from: modelData.from
+                            to: modelData.to
+                            stepSize: 1
+                            value: control.adjustmentValue(modelData.key)
+                            snapMode: Slider.SnapAlways
+                            onValueChanged:
+                            {
+                                if (pressed)
+                                    control.setAdjustmentValue(modelData.key, value)
+                            }
                         }
-                        else if (!checked && effectApplied)
+                        ToolButton
+                    {
+                        Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                        text: Math.round(_adjustmentSlider.value)
+                        display: ToolButton.TextOnly
+                        font.bold: true
+                        font.pointSize: Maui.Style.fontSizes.small
+                        onClicked: {}
+                        background: Rectangle
                         {
-                            applyingEffect = true
-                            editor.undo()
-                            applyingEffect = false
-                            effectApplied = false
+                            color: Maui.Theme.alternateBackgroundColor
+                            radius: Maui.Style.radiusV
                         }
+                    }
                     }
                 }
             }
+        }
 
-            Maui.FlexSectionItem
+        Rectangle
+        {
+            Layout.fillWidth: true
+            color: Maui.Theme.alternateBackgroundColor
+            radius: Maui.Style.radiusV
+            border.color: Maui.Theme.backgroundColor
+            border.width: 1
+            implicitHeight: _effectsLayout.implicitHeight + Maui.Style.contentMargins * 2
+
+            ColumnLayout
             {
-                label1.text: i18nd("mauikitimagetools", "Border")
-                label2.text: i18nd("mauikitimagetools", "Add a border around the image")
+                id: _effectsLayout
+                anchors.fill: parent
+                anchors.margins: Maui.Style.contentMargins
+                spacing: Maui.Style.space.small
 
-                SpinBox
+                Maui.SectionHeader
                 {
-                    id: _borderSpinBox
-                    property bool applyingBorder: false
-                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
-                    Layout.preferredWidth: Maui.Style.units.gridUnit * 6
-                    from: 0
-                    to: 100
-                    value: 0
-                    onValueModified:
+                    Layout.fillWidth: true
+                    text1: i18nd("mauikitimagetools", "Effects")
+                    text2: i18nd("mauikitimagetools", "Additional image effects.")
+                    label2.wrapMode: Text.Wrap
+                }
+
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Grayscale")
+                    label2.text: i18nd("mauikitimagetools", "Convert the image to grayscale")
+
+                    Switch
                     {
-                        applyingBorder = true
-                        editor.addBorder(value, Maui.Theme.textColor)
-                        applyingBorder = false
+                        id: _grayscaleSwitch
+                        property bool effectApplied: false
+                        property bool applyingEffect: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onClicked:
+                        {
+                            if (checked)
+                            {
+                                applyingEffect = true
+                                editor.toGray()
+                                applyingEffect = false
+                                effectApplied = true
+                            }
+                            else if (!checked && effectApplied)
+                            {
+                                applyingEffect = true
+                                editor.undo()
+                                applyingEffect = false
+                                effectApplied = false
+                            }
+                        }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Black and White")
+                    label2.text: i18nd("mauikitimagetools", "Convert the image to black and white")
+
+                    Switch
+                    {
+                        id: _blackWhiteSwitch
+                        property bool effectApplied: false
+                        property bool applyingEffect: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        onClicked:
+                        {
+                            if (checked)
+                            {
+                                applyingEffect = true
+                                editor.toBW()
+                                applyingEffect = false
+                                effectApplied = true
+                            }
+                            else if (!checked && effectApplied)
+                            {
+                                applyingEffect = true
+                                editor.undo()
+                                applyingEffect = false
+                                effectApplied = false
+                            }
+                        }
+                    }
+                }
+
+                Maui.FlexSectionItem
+                {
+                    Layout.fillWidth: true
+                    flat: true
+                    label2.wrapMode: Text.Wrap
+                    label1.text: i18nd("mauikitimagetools", "Border")
+                    label2.text: i18nd("mauikitimagetools", "Add a border around the image")
+
+                    SpinBox
+                    {
+                        id: _borderSpinBox
+                        property bool applyingBorder: false
+                        Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                        Layout.preferredWidth: Maui.Style.units.gridUnit * 6
+                        from: 0
+                        to: 100
+                        value: 0
+                        onValueModified:
+                        {
+                            applyingBorder = true
+                            editor.addBorder(value, Maui.Theme.textColor)
+                            applyingBorder = false
+                        }
                     }
                 }
             }

@@ -753,12 +753,12 @@ Maui.Page
             anchors.fill: parent
             anchors.margins: Maui.Style.contentMargins
             clip: true
-            Maui.Theme.colorSet: Maui.Theme.Window
+            Maui.Theme.colorSet: Maui.Theme.View
             Maui.Theme.inherit: false
 
             background: Rectangle
             {
-                color: Maui.Theme.alternateBackgroundColor
+                color: Maui.Theme.backgroundColor
                 radius: Maui.Style.radiusV
                 border.color: Maui.Theme.backgroundColor
             }
