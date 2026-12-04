@@ -193,6 +193,15 @@ Maui.Page
         Maui.InfoDialog
         {
             id: _cancelDialog
+            implicitWidth: Maui.Style.units.gridUnit * 22
+            Binding
+            {
+                target: _cancelDialog.footer.contentItem
+                property: "layoutDirection"
+                value: Qt.RightToLeft
+            }
+            template.iconSizeHint: 32
+            template.iconVisible: true
             title: i18n("Save Changes")
             Component.onCompleted: standardButton(Dialog.Apply).text = i18n("Save")
             padding: 0

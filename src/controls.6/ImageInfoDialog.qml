@@ -103,15 +103,36 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _editTagDialog
+        property alias key: _keyField.text
+        property alias value: _valueField.text
+        property bool addingTag: false
+        property string errorMessage: ""
+        readonly property bool canSave: key.trim().length > 0
+
+        title: addingTag ? i18nd("mauikitimagetools", "Add EXIF Tag") : i18nd("mauikitimagetools", "Edit EXIF Tag")
         padding: 0
         spacing: Maui.Style.space.small
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        standardButtons: Dialog.Apply | Dialog.Cancel
+
+        Binding
+        {
+            target: _editTagDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
+        Binding
+        {
+            target: _editTagDialog.contentItem
+            property: "leftPadding"
+            value: _editTagDialog.footer.leftPadding
+        }
         Binding
         {
             target: _editTagDialog.contentItem
             property: "rightPadding"
-            value: Maui.Style.contentMargins + _editTagDialog.contentItem.effectiveScrollBarWidth
+            value: _editTagDialog.footer.rightPadding + _editTagDialog.contentItem.effectiveScrollBarWidth
         }
         Binding
         {
@@ -119,51 +140,86 @@ Maui.PopupPage
             property: "padding"
             value: Maui.Style.contentMargins
         }
-        property alias key : _keyField.text
-        property alias value : _valueField.text
 
-        title: i18n ("Edit")
-        message: i18nd("mauikitimagetools","Editing Exif tag")
-
-        standardButtons: Dialog.Save | Dialog.Cancel
-
-        Maui.TextField
+        Component.onCompleted:
         {
-            id: _keyField
-            Maui.Controls.title: i18nd("mauikitimagetools", "Tag key")
-            Maui.Controls.subtitle: i18nd("mauikitimagetools", "Exif identifier of the tag to edit.")
-            Layout.fillWidth: true
-            placeholderText: i18nd("mauikitimagetools","Tag key")
+            const saveButton = standardButton(Dialog.Apply)
+            saveButton.text = i18nd("mauikitimagetools", "Save")
+            saveButton.Maui.Controls.status = Maui.Controls.Positive
+            saveButton.enabled = Qt.binding(() => _editTagDialog.canSave)
         }
-
-        Maui.TextField
+        onOpened:
         {
-            id: _valueField
-            Maui.Controls.title: i18nd("mauikitimagetools", "Tag value")
-            Maui.Controls.subtitle: i18nd("mauikitimagetools", "Text to store in this tag.")
-            Layout.fillWidth: true
-            placeholderText: i18nd("mauikitimagetools","Tag value")
+            _keyField.forceActiveFocus()
         }
-
-        onAccepted:
+        onApplied:
         {
+            if (!canSave)
+                return
             console.log(_editTagDialog.key, _editTagDialog.value)
-            if(_infoModel.editTag(_editTagDialog.key, _editTagDialog.value))
+            if (_infoModel.editTag(key, value))
+                close()
+            else
+                errorMessage = i18nd("mauikitimagetools", "Check the tag key and value, and make sure the image is writable.")
+        }
+        onRejected: close()
+
+        Maui.SectionItem
+        {
+            Layout.fillWidth: true
+            flat: true
+            padding: 0
+            label1.text: i18nd("mauikitimagetools", "Tag key")
+            label2.text: i18nd("mauikitimagetools", "EXIF identifier of the metadata entry to update.")
+            label2.wrapMode: Text.WordWrap
+
+            Maui.TextField
             {
-                _editTagDialog.close()
-            }else
-            {
-                _editTagDialog.alert(i18nd("mauikitimagetools","Could not edit the tag"), 2)
+                id: _keyField
+                Layout.fillWidth: true
+                placeholderText: i18nd("mauikitimagetools", "Exif.Image.Artist")
+                inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText
+                Maui.Controls.status: text.trim().length > 0 ? Maui.Controls.Normal : Maui.Controls.Negative
+                Maui.Controls.subtitle: text.trim().length > 0 ? "" : i18nd("mauikitimagetools", "Enter an EXIF tag key.")
+                onTextEdited: _editTagDialog.errorMessage = ""
+                onAccepted: _valueField.forceActiveFocus()
             }
         }
 
-        onRejected:
+        Maui.SectionItem
         {
-            _editTagDialog.close()
+            Layout.fillWidth: true
+            flat: true
+            padding: 0
+            label1.text: i18nd("mauikitimagetools", "Tag value")
+            label2.text: i18nd("mauikitimagetools", "Value to store in the image for this tag.")
+            label2.wrapMode: Text.WordWrap
+
+            Maui.TextField
+            {
+                id: _valueField
+                Layout.fillWidth: true
+                placeholderText: i18nd("mauikitimagetools", "Enter the tag value")
+                onTextEdited: _editTagDialog.errorMessage = ""
+                onAccepted: if (_editTagDialog.canSave) _editTagDialog.applied()
+            }
+        }
+
+        Maui.FlexSectionItem
+        {
+            Layout.fillWidth: true
+            visible: _editTagDialog.errorMessage.length > 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: i18nd("mauikitimagetools", "Could not save the tag")
+            label2.text: _editTagDialog.errorMessage
+            label2.wrapMode: Text.WordWrap
         }
 
         function set(key, value)
         {
+            _editTagDialog.addingTag = key.length === 0
+            _editTagDialog.errorMessage = ""
             _editTagDialog.key = key
             _editTagDialog.value = value
             _editTagDialog.open()
@@ -173,6 +229,16 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _removeTagDialog
+        implicitWidth: Maui.Style.units.gridUnit * 22
+        Binding
+        {
+            target: _removeTagDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
+        template.iconSource: "edit-delete"
+        template.iconSizeHint: 32
+        template.iconVisible: true
         padding: 0
         spacing: Maui.Style.space.small
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
@@ -225,6 +291,12 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _commentDialog
+        Binding
+        {
+            target: _commentDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
         padding: 0
         spacing: Maui.Style.space.small
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
@@ -275,16 +347,35 @@ Maui.PopupPage
     Maui.InfoDialog
     {
         id: _gpsTagDialog
-        Component.onCompleted: standardButton(Dialog.Save).enabled = Qt.binding(() => _lat.acceptableInput && _lon.acceptableInput)
+        property string errorMessage: ""
+        readonly property bool validLatitude: _lat.acceptableInput && Number.isFinite(Number(_lat.text))
+        readonly property bool validLongitude: _lon.acceptableInput && Number.isFinite(Number(_lon.text))
+        readonly property bool canSave: validLatitude && validLongitude
+
+        title: i18n("GPS")
         padding: 0
         spacing: Maui.Style.space.small
         width: parent ? Math.min(implicitWidth, parent.width - leftMargin - rightMargin) : implicitWidth
         height: parent ? Math.min(implicitHeight, parent.height - topMargin - bottomMargin) : implicitHeight
+        standardButtons: Dialog.Apply | Dialog.Cancel
+
+        Binding
+        {
+            target: _gpsTagDialog.footer.contentItem
+            property: "layoutDirection"
+            value: Qt.RightToLeft
+        }
+        Binding
+        {
+            target: _gpsTagDialog.contentItem
+            property: "leftPadding"
+            value: _gpsTagDialog.footer.leftPadding
+        }
         Binding
         {
             target: _gpsTagDialog.contentItem
             property: "rightPadding"
-            value: Maui.Style.contentMargins + _gpsTagDialog.contentItem.effectiveScrollBarWidth
+            value: _gpsTagDialog.footer.rightPadding + _gpsTagDialog.contentItem.effectiveScrollBarWidth
         }
         Binding
         {
@@ -293,43 +384,92 @@ Maui.PopupPage
             value: Maui.Style.contentMargins
         }
 
-        title: i18n ("GPS")
-
-        standardButtons: Dialog.Save | Dialog.Cancel
-
-        Maui.TextField
+        Component.onCompleted:
         {
-            id: _lat
-            inputMethodHints: Qt.ImhFormattedNumbersOnly
-            Maui.Controls.status: acceptableInput ? Maui.Controls.Normal : Maui.Controls.Negative
-            Maui.Controls.subtitle: acceptableInput ? i18nd("mauikitimagetools", "North-south coordinate, in decimal degrees.")
-                : i18nd("mauikitimagetools", "Enter a decimal number.")
-            text: _infoModel.lat
-            Maui.Controls.title: placeholderText
-            placeholderText: i18n("Latitude")
-            validator: DoubleValidator
+            const saveButton = standardButton(Dialog.Apply)
+            saveButton.text = i18nd("mauikitimagetools", "Save")
+            saveButton.Maui.Controls.status = Maui.Controls.Positive
+            saveButton.enabled = Qt.binding(() => _gpsTagDialog.canSave)
+        }
+        onOpened:
+        {
+            errorMessage = ""
+            _lat.text = String(_infoModel.lat)
+            _lon.text = String(_infoModel.lon)
+            _lat.forceActiveFocus()
+        }
+        onApplied:
+        {
+            if (!canSave)
+                return
+            if (_infoModel.setGpsData(_lat.text, _lon.text))
             {
-                notation: DoubleValidator.StandardNotation
+                control.gpsEdited(control.url)
+                close()
             }
+            else
+            {
+                errorMessage = i18nd("mauikitimagetools", "Make sure the image is writable and supports GPS metadata.")
+            }
+        }
+        onRejected: close()
+
+        Maui.SectionItem
+        {
             Layout.fillWidth: true
+            flat: true
+            padding: 0
+            label1.text: i18n("Latitude")
+            label2.text: i18nd("mauikitimagetools", "North-south coordinate in decimal degrees, from -90 to 90.")
+            label2.wrapMode: Text.WordWrap
+
+            Maui.TextField
+            {
+                id: _lat
+                Layout.fillWidth: true
+                inputMethodHints: Qt.ImhFormattedNumbersOnly
+                Maui.Controls.status: _gpsTagDialog.validLatitude ? Maui.Controls.Normal : Maui.Controls.Negative
+                Maui.Controls.subtitle: _gpsTagDialog.validLatitude ? "" : i18nd("mauikitimagetools", "Enter a latitude between -90 and 90.")
+                placeholderText: i18n("e.g. 51.5074")
+                validator: DoubleValidator
+                {
+                    locale: "C"
+                    bottom: -90
+                    top: 90
+                    notation: DoubleValidator.StandardNotation
+                }
+                onTextEdited: _gpsTagDialog.errorMessage = ""
+                onAccepted: _lon.forceActiveFocus()
+            }
         }
 
-        Maui.TextField
+        Maui.SectionItem
         {
-            id: _lon
-            inputMethodHints: Qt.ImhFormattedNumbersOnly
-            Maui.Controls.status: acceptableInput ? Maui.Controls.Normal : Maui.Controls.Negative
-            Maui.Controls.subtitle: acceptableInput ? i18nd("mauikitimagetools", "East-west coordinate, in decimal degrees.")
-                : i18nd("mauikitimagetools", "Enter a decimal number.")
-            placeholderText: i18n("Longitude")
-            Maui.Controls.title: placeholderText
-
-            text: _infoModel.lon
-            validator: DoubleValidator
-            {
-                notation: DoubleValidator.StandardNotation
-            }
             Layout.fillWidth: true
+            flat: true
+            padding: 0
+            label1.text: i18n("Longitude")
+            label2.text: i18nd("mauikitimagetools", "East-west coordinate in decimal degrees, from -180 to 180.")
+            label2.wrapMode: Text.WordWrap
+
+            Maui.TextField
+            {
+                id: _lon
+                Layout.fillWidth: true
+                inputMethodHints: Qt.ImhFormattedNumbersOnly
+                Maui.Controls.status: _gpsTagDialog.validLongitude ? Maui.Controls.Normal : Maui.Controls.Negative
+                Maui.Controls.subtitle: _gpsTagDialog.validLongitude ? "" : i18nd("mauikitimagetools", "Enter a longitude between -180 and 180.")
+                placeholderText: i18n("e.g. -0.1278")
+                validator: DoubleValidator
+                {
+                    locale: "C"
+                    bottom: -180
+                    top: 180
+                    notation: DoubleValidator.StandardNotation
+                }
+                onTextEdited: _gpsTagDialog.errorMessage = ""
+                onAccepted: if (_gpsTagDialog.canSave) _gpsTagDialog.applied()
+            }
         }
 
         // Maui.TextField
@@ -349,21 +489,15 @@ Maui.PopupPage
         //     Layout.fillWidth: true
         // }
 
-        onAccepted:
+        Maui.FlexSectionItem
         {
-            if(_infoModel.setGpsData(_lat.text, _lon.text))
-            {
-                control.gpsEdited(control.url)
-                _editTagDialog.close()
-            }else
-            {
-                _editTagDialog.alert(i18nd("mauikitimagetools","Could not save the GPS data"), 2)
-            }
-        }
-
-        onRejected:
-        {
-            _gpsTagDialog.close()
+            Layout.fillWidth: true
+            visible: _gpsTagDialog.errorMessage.length > 0
+            flat: false
+            iconSource: "emblem-error"
+            label1.text: i18nd("mauikitimagetools", "Could not save GPS data")
+            label2.text: _gpsTagDialog.errorMessage
+            label2.wrapMode: Text.WordWrap
         }
     }
 
@@ -412,7 +546,7 @@ Maui.PopupPage
 
             // icon.name: "list-add"
             text: "Add Exif tag"
-            onClicked: _editTagDialog.open()
+            onClicked: _editTagDialog.set("", "")
         }
     }
 
