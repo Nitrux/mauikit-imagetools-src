@@ -1,0 +1,537 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the mauikit-imagetools-src package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mauikit-imagetools-src\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-imagetools-src/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/controls.6/ImageInfoDialog.qml:575
+msgid "Add Comment"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:112
+msgid "Add EXIF Tag"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:695
+msgid "Add a border around the image"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:617
+msgid "Additional image effects."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:27
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:503
+msgid "Aden"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:417
+msgid "Adjust color and tone."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:424
+msgid "Adjust color intensity"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:429
+msgid "Adjust midtone luminance"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:425
+msgid "Adjust muted color intensity"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:344
+msgid "Adjust the brightest areas"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:345
+msgid "Adjust the darkest areas"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:347
+msgid "Adjust the difference between light and dark"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:427
+msgid "Adjust the green and magenta balance"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:217
+msgid "Adjust the horizontal perspective"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:346
+msgid "Adjust the image brightness"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:335
+msgid "Adjust the light and tonal range."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:342
+msgid "Adjust the overall lightness"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:268
+msgid "Adjust the vertical perspective"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:426
+msgid "Adjust the warm or cool tone"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:572
+msgid "Advanced"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:482
+msgid "Apply a predefined color treatment"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:262
+msgid "Are you sure you want to remove the Exif tag %1?"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:224
+msgid ""
+"Before closing the editor, do you want to save the changes made to the image"
+" or discard them? Pick cancel to return to the editor."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:42
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:348
+msgid "Black Point"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:660
+msgid "Black and White"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:694
+msgid "Border"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:40
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:346
+msgid "Brightness"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:37
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:343
+msgid "Brilliance"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:156
+msgid "Change the image perspective."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:163
+msgid "Check the tag key and value, and make sure the image is writable."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:601
+msgid "City"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:266
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:416
+msgid "Color"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:481
+msgid "Color Preset"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:180
+msgid "Colors"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:317
+#: src/controls.6/ImageInfoDialog.qml:325
+msgid "Comment"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:557
+msgid "Comment & Description"
+msgstr ""
+
+#: src/controls.6/image2text/OCRPage.qml:64
+msgid "Configure"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:41
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:347
+msgid "Contrast"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:661
+msgid "Convert the image to black and white"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:627
+msgid "Convert the image to grayscale"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:274
+msgid "Could not remove the tag"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:498
+msgid "Could not save GPS data"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:214
+msgid "Could not save the tag"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:507
+msgid "Crop"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:546
+msgid "Darken or lighten the edges"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:54
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:544
+msgid "Definition"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:535
+msgid "Detail"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:508
+msgid "Details"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:173
+msgid "EXIF identifier of the metadata entry to update."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:452
+msgid "East-west coordinate in decimal degrees, from -180 to 180."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:112
+msgid "Edit EXIF Tag"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:616
+msgid "Effects"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:543
+msgid "Enhance edge definition"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:544
+msgid "Enhance fine image detail"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:432
+msgid "Enter a latitude between -90 and 90."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:461
+msgid "Enter a longitude between -180 and 180."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:183
+msgid "Enter an EXIF tag key."
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:202
+msgid "Enter the tag value"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:180
+msgid "Exif.Image.Artist"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:36
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:342
+msgid "Exposure"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:509
+msgid "File information"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:554
+msgctxt "@action:button Mirror an image horizontally"
+msgid "Flip"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:21
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:497
+msgid "Focus"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:355
+#: src/controls.6/ImageInfoDialog.qml:595
+msgid "GPS"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:429
+msgid "Gamma"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:548
+msgid "Gaussian Blur"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:596
+msgid "Geolocation tags"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:25
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:501
+msgid "Gingham"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:626
+msgid "Grayscale"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:38
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:344
+msgid "Highlights"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:216
+msgid "Horizontal"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:428
+msgid "Hue"
+msgstr ""
+
+#: src/code/moduleinfo.cpp:24
+msgid "Image tools components for editing, viewing and navigating."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:24
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:500
+msgid "Juno"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:26
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:502
+msgid "Lark"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:422
+msgid "Latitude"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:265
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:334
+msgid "Lighting"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:451
+msgid "Longitude"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:22
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:498
+msgid "Luna"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:412
+msgid "Make sure the image is writable and supports GPS metadata."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:20
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:496
+msgid "Mono"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:19
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:495
+msgid "Noir"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:55
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:545
+msgid "Noise Reduction"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:423
+msgid "North-south coordinate in decimal degrees, from -90 to 90."
+msgstr ""
+
+#: src/controls.6/image2text/OCRPage.qml:52
+msgid "Read All"
+msgstr ""
+
+#: src/controls.6/image2text/OCRPage.qml:40
+msgid "Read Area"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:343
+msgid "Recover detail and light"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:545
+msgid "Reduce image noise"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:536
+msgid "Refine image definition and edges."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:267
+msgid "Refinement"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:261
+#: src/controls.6/ImageInfoDialog.qml:265
+msgid "Remove"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:582
+msgid "Remove Comment"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:626
+msgid "Remove GPS info"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:563
+msgctxt ":button Rotate an image 90°"
+msgid "Rotate 90°"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:166
+msgid "Rotate the image to level it"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:46
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:424
+msgid "Saturation"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:206
+#: src/controls.6/ImageInfoDialog.qml:147
+#: src/controls.6/ImageInfoDialog.qml:390
+msgid "Save"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:205
+msgid "Save Changes"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:493
+msgid "Select a color preset"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:613
+msgid "Set GPS info"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:547
+msgid "Set the black and white threshold"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:348
+msgid "Set the darkest image values"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:39
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:345
+msgid "Shadows"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:53
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:543
+msgid "Sharpness"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:428
+msgid "Shift the color hue"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:548
+msgid "Soften the image"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:165
+msgid "Straighten"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:172
+msgid "Tag key"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:194
+msgid "Tag value"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:326
+msgid "Text stored in the image's Exif metadata."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:547
+msgid "Threshold"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:49
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:427
+msgid "Tint"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:171
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:155
+msgid "Transform"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:23
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:499
+msgid "Valencia"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:195
+msgid "Value to store in the image for this tag."
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:267
+msgid "Vertical"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:47
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:425
+msgid "Vibrance"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:56
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:546
+msgid "Vignette"
+msgstr ""
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:48
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:426
+msgid "Warmth"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:462
+msgid "e.g. -0.1278"
+msgstr ""
+
+#: src/controls.6/ImageInfoDialog.qml:433
+msgid "e.g. 51.5074"
+msgstr ""

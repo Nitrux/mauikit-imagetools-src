@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: mauikit-imagetools\n"
-"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"Report-Msgid-Bugs-To: https://github.com/Nitrux/mauikit-imagetools-src/issues\n"
 "POT-Creation-Date: 2025-11-17 11:51+0000\n"
 "PO-Revision-Date: 2025-05-12 13:58+0200\n"
 "Last-Translator: Xavier Besnard <xavier.besnard@kde.org>\n"
@@ -12,273 +12,1022 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 25.04.1\n"
+"X-Generator: TolkTolk\n"
+
+#: src/controls.6/ImageInfoDialog.qml:575
+msgid "Add Comment"
+msgstr "Ajouter un commentaire"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["862d9ae7d7c4f969c79f3d0a2959bec39715019859266801bdb779a80b69313e",
+# "contextual:0a2eaf74c3712ea839fa2e233994cbed765fb09d3bc7a42c77ab8171b4214ef7"]]
+#: src/controls.6/ImageInfoDialog.qml:112
+msgid "Add EXIF Tag"
+msgstr "Ajouter une étiquette EXIF"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["91c834dc7eddeef55d3206f0621cedc699c85f5117e63534685b3b49d1609678",
+# "contextual:725bb35a64f804136c6d892a7d3febcac7e6d1c2bf570b44b9729f0ed7ada1d8"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:695
+msgid "Add a border around the image"
+msgstr "Ajoutez un bordure autour de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["59d5c20a8a4913c8b1bcb3a21137b0c7f1be0576f03c0e375e04a957e74ad3d3",
+# "contextual:8a7e720d34130b4cf88a8b15570404051be674d7b6780c424cedee9a31893de3"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:617
+msgid "Additional image effects."
+msgstr "Effets supplémentaires sur l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["3b8f33fd56b578c194655c76928ad76e32e59fe76ca8d951d5c627e66a5cdf27",
+# "contextual:47d4366c64383dc9108c2dcaaf88bd7382e843b1b2287b9b9629f63b930aae77"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:27
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:503
+msgid "Aden"
+msgstr "Aden"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["deb1647f1dbc12eb0ee982accaef89210d4bdfc7fe6b9c55219df3841d9055bd",
+# "contextual:5a64cb5a07c664d08f98c1f171d46b29a14afcf02e11cd831f669ece8b3ad2b2"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:417
+msgid "Adjust color and tone."
+msgstr "Ajustez la couleur et le ton de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1e1a13c97c1288c6728e0026a91aec2ff4eeb8cd36b98a29586cd70859ae642a",
+# "contextual:5f5de7ee70aba4589dd3714fccab1be3564fe5cfe7793b6af92c67cc28b24c4a"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:424
+msgid "Adjust color intensity"
+msgstr "Ajustez l’intensité de la couleur"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c2c36664ce6b9f888282ecdc1b791dfbbb6779e53d9559ce6e29fdf13c0c0526",
+# "contextual:93c09db2e0b60093f37c9398903fd57bb7ccb98ab30d6234b7d77dc6569c91b1"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:429
+msgid "Adjust midtone luminance"
+msgstr "Ajustez la luminosité des tons moyens de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["07f422e9fa51b0a71ac8511178b7282759eaf772ce192f8fcc8ffbcc0bc51fa8",
+# "contextual:50149a85a0bfaa1a4b63ff9eaa9e07da67c1d6b43dae356c7235e154540103b3"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:425
+msgid "Adjust muted color intensity"
+msgstr "Ajustez l’intensité des couleurs atténuées"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e7312e24a194f1151fc91461433218604a195ccedf34b2ac83f0281008258893",
+# "contextual:8cbd18b36ebecdbda0484daf1de6939728ed9938ba51a908b9217a90a69b1b81"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:344
+msgid "Adjust the brightest areas"
+msgstr "Ajustez les zones les plus lumineuses de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["81237aa325af3f17595ffb1c0d828154bf2b84b6f2889a195b9b1eb3f3eefd81",
+# "contextual:ae4cf8aa5ef35ae1816ecd46877063f3adc4131cadbc67c096351ab49df00033"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:345
+msgid "Adjust the darkest areas"
+msgstr "Ajustez les zones les plus sombres de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d0b4c0597ce88a7ddc7ea500654bb175cf2d7eee21cf936789616236f444e886",
+# "contextual:4876ee85040a0de6833d137686ca749e5b1e1ff4b60a8da478a8e2879cb80352"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:347
+msgid "Adjust the difference between light and dark"
+msgstr "Ajustez la différence entre les zones claires et sombres"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a33513172031a0ea54197b45e98c8f65edb5723a4ca11c8ab2d06eac3575bede",
+# "contextual:812a5c8b1c45bb89cad816e7b72a38192f4c16dd40bca5bbc040c41bb33e0e07"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:427
+msgid "Adjust the green and magenta balance"
+msgstr "Ajustez l'équilibre entre le vert et le magenta"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["045cea664a695231da534c9833a2018200931586316adf4dca4f95180677ec27",
+# "contextual:5628f9c7a30348ef126be7e6fa52a0ef548be941594771b4ff813efa5aecdfd1"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:217
+msgid "Adjust the horizontal perspective"
+msgstr "Ajustez la perspective horizontale"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["07993f8ce59121575304d89c59d8e47fb1f79ce188946d8359d4f9fa8618cc97",
+# "contextual:8534c1f3466aecbc7b933e0f2ae3dec0e8cc632acdeadd3b50147e34b044f0fd"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:346
+msgid "Adjust the image brightness"
+msgstr "Ajustez la luminosité de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c973a626656fa6e353bbdf3aa23ede34d96e0732d239e2cf69dec2c9aa1c5c15",
+# "contextual:1602ffaed031e0c9788be805774c7e905cfcc45aaf294f29fc28232dc92f7e1c"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:335
+msgid "Adjust the light and tonal range."
+msgstr "Ajustez la gamme de tons et de lumière"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["7faf55259eb00269ce8065a1157ae7f28e5f9fd3e715ed2385f303a7737d9fbb",
+# "contextual:1dccc25951b7d38cf0c131270e51fa0a8fd5fe916742adac6c349e9b4281b034"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:342
+msgid "Adjust the overall lightness"
+msgstr "Ajustez la luminosité globale de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c63c5ff8bb4255461a0a4757ff580407592aec3deeb1dec4702c497443bdd9ef",
+# "contextual:da398ebc7fb6d2cc721148944ea00e6db9c732da484d30cc9cc7c37be587f432"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:268
+msgid "Adjust the vertical perspective"
+msgstr "Ajustez la perspective verticale"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c65d5c8d11f2b21f40efa2b90ab9f4b8919585bab358fc65ec3a1b4becc40b72",
+# "contextual:f77f1199415b85f6f5d82d8cd971f57167e5eeea39d0b66179456b13408ebfab"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:426
+msgid "Adjust the warm or cool tone"
+msgstr "Ajustez le ton chaud ou froid de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2c36f81b43d097d949e5273bfa0fadbe43b05dada0d41423f1e3ae3541e16725",
+# "contextual:07b31503b91a5cbb95eaa19960443aad8323aba4a5c249cfa1b6b8b54e004421"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:572
+msgid "Advanced"
+msgstr "Avancé"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e92fcfe92ceef95feee7bc71975b73b0ede0709bda2111180eafde867d0c7207",
+# "contextual:84b7380eea4a943d6c825a39708ccbd4ccc2a3eedb1d8be06ec8ccb10e820bda"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:482
+msgid "Apply a predefined color treatment"
+msgstr "Appliquer un traitement de couleur prédéfini"
+
+#: src/controls.6/ImageInfoDialog.qml:262
+msgid "Are you sure you want to remove the Exif tag %1?"
+msgstr "Voulez-vous vraiment supprimer l'étiquette « EXIF » %1 ?"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["07eb97a484e9d670de866415124a914cbe2543746ef5ac78eb0afa529924c8c0",
+# "contextual:7f5f9e796b729dc333a71d22ce19121f458c55563ef8753a1c57a825f8b5d404"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:224
+msgid ""
+"Before closing the editor, do you want to save the changes made to the image"
+" or discard them? Pick cancel to return to the editor."
+msgstr ""
+"Avant de fermer l'éditeur, souhaitez-vous enregistrer les modifications "
+"apportées à l'image ou les supprimer ? Choisissez « Annuler » pour revenir à"
+" l'éditeur."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["aab1d634928fc58ed96d10470497a0264674618f4a06882f085daed6de699c17",
+# "contextual:8023c0efff99cce075676a070824bba8f2ff7905b57892542924ef2ede3ec129"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:42
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:348
+msgid "Black Point"
+msgstr "Black Point"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1f722858a6969a9831ee4a3b41b4b63de859b9e9fc2b66f643bf3eef9d83e24c",
+# "contextual:5ab33054436e42148cabad5f41ffdb9f442d3b8caa46e192dbbcef7db23b0e34"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:660
+msgid "Black and White"
+msgstr "Noir et blanc"
+
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:694
+msgid "Border"
+msgstr "Bordure"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ec811d30a89ce96d1c7555ffaede78b188fedb1d283adf7cdf55a4edae6697a7",
+# "contextual:6a13f0fb127af0ccae72e29859e39d5f62aa6b27bb08043e7a6f33a18b0890ac"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:40
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:346
+msgid "Brightness"
+msgstr "Brightness"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["70dfa0128e5f74a46d9d4ff68ca1d0fd37512a4ecfc9b9217bf04b1f8ad994df",
+# "contextual:f4d2aa2b6303736137561ff84e920392bbb6a2777faaa35fb7a7e8fb46928ab8"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:37
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:343
+msgid "Brilliance"
+msgstr "Brilliance"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f78da1c4f008161a756d71fb0bf950953a57f50fcc742c14b351f5f92c71ddf9",
+# "contextual:28f9daaa95f8c327a5eacc1e6c7f402985d4365eb087501ddf97a3533ae75b54"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:156
+msgid "Change the image perspective."
+msgstr "Changer la perspective de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c5682d74c23c318c4dce6b9bd21994a7735234aa9c7e20ab44efc0dc04c90651",
+# "contextual:cf599e88492b462afa61898d557a1ff09400060b2fd4b47a6fe5bc1bf41c0ce0"]]
+#: src/controls.6/ImageInfoDialog.qml:163
+msgid "Check the tag key and value, and make sure the image is writable."
+msgstr ""
+"Vérifiez la clé et la valeur de l'étiquette, et assurez-vous que l'image est"
+" modifiable."
+
+#: src/controls.6/ImageInfoDialog.qml:601
+msgid "City"
+msgstr "Ville"
+
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:266
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:416
+msgid "Color"
+msgstr "Couleur"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["89006191b90630da9be0b5b58ffa35f6e3014cc4c3327b99673192332afcae73",
+# "contextual:d778c8d3d4f798d9b1bca97cc84d6447d32177b81ad8e339b5fd74dd716fd826"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:481
+msgid "Color Preset"
+msgstr "Préférence de couleur"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["8c2b9f2d48b6f23df829a782320e861c27e267da9fca4077531a13cd4ebc77e9",
+# "contextual:3218baf910cb568f8044b431b699c615cba6bd76bc16712ece42603b7dbfc0cc"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:180
+msgid "Colors"
+msgstr "Couleurs"
+
+#: src/controls.6/ImageInfoDialog.qml:317
+#: src/controls.6/ImageInfoDialog.qml:325
+msgid "Comment"
+msgstr "Commentaire"
+
+#: src/controls.6/ImageInfoDialog.qml:557
+msgid "Comment & Description"
+msgstr "Commenter une &description"
+
+#: src/controls.6/image2text/OCRPage.qml:64
+msgid "Configure"
+msgstr "Configurer"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["08795ba031bcd121e4e1ce47c1c2828a796ffbf6bb4e93daeee3937017bc7a04",
+# "contextual:73cf91654cf1cb99f0eb9de5deb3eb910871c54081de608e0af8a787fced6587"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:41
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:347
+msgid "Contrast"
+msgstr "Contrast"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["32628706e5c0db2146fb828c7b447068207f8de1556c781c766811cb52561f93",
+# "contextual:e6d01e5ed94c52da10508d8ad12501ca5a17ec7cd3dbc35ee5119db30ede6c33"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:661
+msgid "Convert the image to black and white"
+msgstr "Convertir l'image en noir et blanc"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1164cc76fb282c278fb1fff983c22e8ffdd8e63a571ba8ffb0f96418ce47ad8e",
+# "contextual:cc3151c4751898ef5f244105f3f4aefff99ea3ae748af2540c6af2ededc40a25"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:627
+msgid "Convert the image to grayscale"
+msgstr "Convertir l'image en gris"
+
+#: src/controls.6/ImageInfoDialog.qml:274
+msgid "Could not remove the tag"
+msgstr "Impossible de supprimer l'étiquette"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fc2ecda49b6ff4b55d80eae36dd97f605f869350dce57fb7d228693d00577aa6",
+# "contextual:740adad3288a121df3d3620b643b697cd0d20a8da6c22ce20d8b796cbf4d9e00"]]
+#: src/controls.6/ImageInfoDialog.qml:498
+msgid "Could not save GPS data"
+msgstr "Les données GPS ne pouvaient pas être enregistrées"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["eb1edc4cd957e4066871078d899d80f458ccbc624ec0055cbeb512e6d7d321d2",
+# "contextual:27b96085db93508b22b1586e3b4f9af9cb3ce66c5ea7f121fd4635bc8c607f9f"]]
+#: src/controls.6/ImageInfoDialog.qml:214
+msgid "Could not save the tag"
+msgstr "L'étiquette ne pouvait pas être enregistrée"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c0be34aba1f3434ff76dece490c76220ce884cbc63e6198f887e27f13be53afc",
+# "contextual:bb828a6fd23c9d88d12db5886045056ad57a013b3535e4c350d9b537daf97afe"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:507
+msgid "Crop"
+msgstr "Couper"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e8b298edaa26b36a4d02b829403df06569bd99b1153d159df7f733164d4de56e",
+# "contextual:e9f37f4d760d534b5fc26a6b4f56feb9487ff6cb3a150ccbee53b05b5499abe7"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:546
+msgid "Darken or lighten the edges"
+msgstr "Assombrir ou éclaircir les bords"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9813fafb098c218090536790280a91ee70062a8490eb3615395ee731cdd40023",
+# "contextual:801b37cb08d9db88348500d8923a3af1f2dccbf197e2f3f72ca5fd54520bb014"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:54
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:544
+msgid "Definition"
+msgstr "Definition"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["17eaee489b095c37827d13739602603d7f6c1a81128a89a6bf02c64b71607223",
+# "contextual:d548bdacbaf000209963af77c89c553d81160da20b8809ed607385597f0f0784"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:535
+msgid "Detail"
+msgstr "Détails"
+
+#: src/controls.6/ImageInfoDialog.qml:508
+msgid "Details"
+msgstr "Détails"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e6b78acd3fc74ed6d06b048d1217aa9a91d2f660cdbcc6c6e2f6d6581ad8c5c0",
+# "contextual:da5f2b6a7ed2cef994ec329da2fb923041e305f93280b5b8401e19b5016bbf0d"]]
+#: src/controls.6/ImageInfoDialog.qml:173
+msgid "EXIF identifier of the metadata entry to update."
+msgstr "Identifiant EXIF de l'entrée de métadonnées à mettre à jour"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0e7b4270c64aa7d07eb0bab944a3d7e3c05c21b388ac6dcd834e16051416e4f8",
+# "contextual:23f1525f595739613a77ee903d3b72f2e4a8458a85b1be23c3152bfe1b722e71"]]
+#: src/controls.6/ImageInfoDialog.qml:452
+msgid "East-west coordinate in decimal degrees, from -180 to 180."
+msgstr "Coordonnée est-ouest en degrés décimaux, allant de -180 à 180."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["72644f4ab2a7e7a41d24740b0169393598763f057ad5fbb229ad2cfed6ae641e",
+# "contextual:0a2eaf74c3712ea839fa2e233994cbed765fb09d3bc7a42c77ab8171b4214ef7"]]
+#: src/controls.6/ImageInfoDialog.qml:112
+msgid "Edit EXIF Tag"
+msgstr "Modifier une étiquette EXIF"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e5b006b786475a1c22326cf0c75f8a10d79ea3ff474c2110a28dd79ccb5f1270",
+# "contextual:ba9ce3d20f8c4872947b587840b9780128aa3f7379c9ca6d81e6e0cbccae560f"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:616
+msgid "Effects"
+msgstr "Effets"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fa20f6215dc11155a2ce37e1c27b37cd2a6936b977ca70acf35a7dce52317fd9",
+# "contextual:517849855b3d0041914e833f7edc550026363fbaa02913cd1aed479919f4d8f6"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:543
+msgid "Enhance edge definition"
+msgstr "Améliorer la définition des bords"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c72a8b692ad57373e60dfa3338aad214616b32ce047b14ec40e00ba0d5ed771b",
+# "contextual:71f659531ef155edfa8fda7ccf7c7607c4097acf7a5ff1f630b1320502117f68"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:544
+msgid "Enhance fine image detail"
+msgstr "Améliorer les détails fins de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9787475e6bda7d6a53d68f769e8ef429105eae888de2181cd83fe3e9cf753cb4",
+# "contextual:9744ac04d70d362410408080f0377c544d51cef92ccf52882fb26a7c670fb939"]]
+#: src/controls.6/ImageInfoDialog.qml:432
+msgid "Enter a latitude between -90 and 90."
+msgstr "Saisissez une latitude comprise entre -90 et 90."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2f670e7825dc968cc17347ba462419036c3463e8367f73a6890b787cd3ccb9a6",
+# "contextual:48da07ebdd59997d8320abba123131572785f835d04c37c16e50e7202e95fda0"]]
+#: src/controls.6/ImageInfoDialog.qml:461
+msgid "Enter a longitude between -180 and 180."
+msgstr "Sélectionnez une longitude comprise entre -180 et 180."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c86d1e87292a95704bedd658a9ddb92320f0777e24c7c97e74be25150a867f02",
+# "contextual:6085400472e70262be3a1b47f55f13229af6f46b1f238cb84b5dbe39de0ec9dd"]]
+#: src/controls.6/ImageInfoDialog.qml:183
+msgid "Enter an EXIF tag key."
+msgstr "Sélectionnez une clé de balise EXIF."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c78f452e286cf68e8754b4a06c03ded4272fa8ca1e62e78575516b201df556f8",
+# "contextual:c3e016897743859ff7586f0e8d877ccaca586a5b5386508d2c6560c3d1ee33b4"]]
+#: src/controls.6/ImageInfoDialog.qml:202
+msgid "Enter the tag value"
+msgstr "Saisissez la valeur de la balise."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cd80f21b01730e0a26dc7c0f9d3fca41376d42b0cbf17544666be8fb4be53bca",
+# "contextual:3f656984fbedf29f6a4f7bb0d46e0fae83ab2508b0c8aa7be1f43a612dc752e3"]]
+#: src/controls.6/ImageInfoDialog.qml:180
+msgid "Exif.Image.Artist"
+msgstr "Exif.Image.Artist"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cc5454a4b7ce211370dcd2aa0ae58d6b564eee7940b42de516d05f5b269c414b",
+# "contextual:62624b8d78117579f5613c825d462e702101e8e5b04268b0de0454c5dfc6e282"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:36
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:342
+msgid "Exposure"
+msgstr "Exposure"
+
+#: src/controls.6/ImageInfoDialog.qml:509
+msgid "File information"
+msgstr "Informations sur le fichier"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4befca35504cfd4f38605c2dd25ff8a2b9df3a26985041f8eda5cc1a09719a23",
+# "contextual:c0a760a59c29c3841c8161281acc6f6142920364fd31011142473bde2da49ea0"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:554
+msgctxt "@action:button Mirror an image horizontally"
+msgid "Flip"
+msgstr "Inverser"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9d3cab2b5efed4eaef42a707dbc813da2ffad53220aa713b5f3c950596fe35f5",
+# "contextual:8a7ccb73530b89d7eb763e631068daae11184e6d50ae814324356195261dc458"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:21
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:497
+msgid "Focus"
+msgstr "Focus"
+
+#: src/controls.6/ImageInfoDialog.qml:355
+#: src/controls.6/ImageInfoDialog.qml:595
+msgid "GPS"
+msgstr "GPS"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a8ab3d5805c9214bc66b794f599cbccd5a5958dc5a6a322ee81e3a68344c6db7",
+# "contextual:93c09db2e0b60093f37c9398903fd57bb7ccb98ab30d6234b7d77dc6569c91b1"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:429
+msgid "Gamma"
+msgstr "Gamma"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["fb4fd8a0c50192f00ad6af4660331a4bb90f7c5492082c3743a3ded227354407",
+# "contextual:fbd4d335d152af25f5961537a8148d76f76222e704ea9c0a30366a948381017a"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:548
+msgid "Gaussian Blur"
+msgstr "Flou gaussien"
+
+#: src/controls.6/ImageInfoDialog.qml:596
+msgid "Geolocation tags"
+msgstr "Étiquettes de géolocalisation"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b66a29d8f8f0e8dd7f0639d3cb996c49d144d130da8097bc52c0aa3b9429df31",
+# "contextual:a5eb389e883f4b5e14a2801d503acf939dafe1c4360a4e84d1c36e53ad1bd90b"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:25
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:501
+msgid "Gingham"
+msgstr "Gingham"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9ec41bea3da420863ed94c0bcbc4159b4930e00685b3734b41f2df954afae6af",
+# "contextual:bc0d2019a125061ab376461c5102a3de6786c81702b444da7a31bdfe75dc6b8f"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:626
+msgid "Grayscale"
+msgstr "Grisé"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6e517828c3d88ea3e62b2169a626c32e39be2e7cf52e99f7e9d764af6859bbd0",
+# "contextual:a4c018def4cc992fc1ef8608302c13c19266bcfa4c35e6e06e7cf2c5620b0365"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:38
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:344
+msgid "Highlights"
+msgstr "Highlights"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["ec16f3ca8cccdf8293293f098eeb8fe22bfffcea39c65bf6c996502434477f72",
+# "contextual:0eb19c9fec0a1fd9e76ce06a9a9531bc3db49c9230e5f619e3a59cdb688166a8"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:216
+msgid "Horizontal"
+msgstr "Horizontale"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4d7056f0e9bef4870b289d7b77634cead0e646a63708a1eb500c6eab11c1328e",
+# "contextual:b1bbb96c74b77bb2e8e5f57e2e7513102f2f49704e1f11c8c12e50c75545f6d7"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:428
+msgid "Hue"
+msgstr "Hue"
 
 #: src/code/moduleinfo.cpp:24
-#, kde-format
 msgid "Image tools components for editing, viewing and navigating."
 msgstr ""
 "Composants d'outils d'images pour l'édition, l'affichage et la navigation."
 
-#: src/code/modules/editor/src/controls/ImageEditor.qml:140
-#: src/controls.6/linux/ImageEditor.qml:47
-#, kde-format
-msgid "Color"
-msgstr "Couleur"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cf9e8f8db24f2351753dd8d80e4c4539e4050200a1d1a8938722461398795550",
+# "contextual:8ae0d1325f0a9ee8ab47ec0c93e04feb837020f1478b7caaca6811e6ad23f2c9"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:24
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:500
+msgid "Juno"
+msgstr "Juno"
 
-#: src/code/modules/editor/src/controls/ImageEditor.qml:149
-#: src/controls.6/linux/ImageEditor.qml:54
-#, kde-format
-msgid "Transform"
-msgstr "Transformer"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a2183114203200bfafe83040a3a628a7f994f9cfb202f8284e96b56cba3163d0",
+# "contextual:0c37915490eb8070a6e9ae08265a7fbf9e4387a1da11491ff88a5654c4f6ba4d"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:26
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:502
+msgid "Lark"
+msgstr "Lark"
 
-#: src/code/modules/editor/src/controls/ImageEditor.qml:158
-#: src/controls.6/linux/ImageEditor.qml:61
-#, kde-format
-msgid "Layer"
-msgstr "Calque"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:166
-#, kde-format
-msgid "Filters"
-msgstr "Filtres"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:179
-#, kde-format
-msgid "Select a color and thickness for the border effect."
-msgstr "Sélectionnez une couleur et une épaisseur pour l'effet de bordure."
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:183
-#, kde-format
-msgid "Border color"
-msgstr "Couleur de la bordure"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:197
-#, kde-format
-msgid "Border thickness"
-msgstr "Épaisseur de la bordure"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:226
-#, kde-format
-msgid ""
-"Before closing the editor, do you want to apply the changes made to the "
-"image or discard them? Pick cancel to return to the editor."
-msgstr ""
-"Avant de fermer l'éditeur, voulez-vous appliquer les modifications apportées "
-"à l'image ou les supprimer ? Veuillez sélectionner « Annuler » pour revenir "
-"à l'éditeur."
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:251
-#, kde-format
-msgid "Cancel"
-msgstr "Annuler"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:261
-#, kde-format
-msgid "Save"
-msgstr "Enregistrer"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:261
-#, kde-format
-msgid "Back"
-msgstr "Retour"
-
-#: src/code/modules/editor/src/controls/ImageEditor.qml:547
-#, kde-format
-msgid "Border"
-msgstr "Bordure"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:65
-#, kde-format
-msgctxt "@action:button Change image brightness"
-msgid "Brightness"
-msgstr "Luminosité"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:94
-#, kde-format
-msgctxt "@action:button Change image saturation"
-msgid "Saturation"
-msgstr "Saturation"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:123
-#, kde-format
-msgctxt "@action:button Change image contrast"
-msgid "Contrast"
-msgstr "Contraste "
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:150
-#, kde-format
-msgctxt "@action:button Change image blur"
-msgid "Blur"
-msgstr "Flouter"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:177
-#, kde-format
-msgctxt "@action:button Change image hue"
-msgid "Hue"
-msgstr "Teinte"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:203
-#, kde-format
-msgctxt "@action:button Change image sharpness"
-msgid "Sharpness"
-msgstr "Netteté"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:229
-#, kde-format
-msgctxt "@action:button Change image gamma"
-msgid "Gamma"
-msgstr "Gamma"
-
-#: src/code/modules/editor/src/controls/private/ColourBar.qml:255
-#, kde-format
-msgctxt "@action:button Change image threshold"
-msgid "Threshold"
-msgstr "Seuil"
-
-#: src/code/modules/editor/src/controls/private/TransformationBar.qml:26
-#, kde-format
-msgctxt "@action:button Mirror an image vertically"
-msgid "Flip"
-msgstr "Retourner"
-
-#: src/code/modules/editor/src/controls/private/TransformationBar.qml:34
-#, kde-format
-msgctxt "@action:button Mirror an image horizontally"
-msgid "Mirror"
-msgstr "Dupliquer par reflet"
-
-#: src/code/modules/editor/src/controls/private/TransformationBar.qml:43
-#, kde-format
-msgctxt "@action:button Rotate an image 90°"
-msgid "Rotate 90°"
-msgstr "Faire tourner de 90 °"
-
-#: src/controls.6/image2text/OCRPage.qml:35
-#, kde-format
-msgid "Read Area"
-msgstr "Lire la zone"
-
-#: src/controls.6/image2text/OCRPage.qml:47
-#, kde-format
-msgid "Read All"
-msgstr "Tout lire"
-
-#: src/controls.6/image2text/OCRPage.qml:59
-#, kde-format
-msgid "Configure"
-msgstr "Configurer"
-
-#: src/controls.6/ImageInfoDialog.qml:109
-#, kde-format
-msgid "Edit"
-msgstr "Modifier"
-
-#: src/controls.6/ImageInfoDialog.qml:110
-#, kde-format
-msgid "Editing Exif tag"
-msgstr "Modification en cours de l'étiquette « EXIF »"
-
-#: src/controls.6/ImageInfoDialog.qml:118
-#, kde-format
-msgid "Tag key"
-msgstr "Touche d'étiquetage"
-
-#: src/controls.6/ImageInfoDialog.qml:125
-#, kde-format
-msgid "Tag value"
-msgstr "Valeur de l'étiquette"
-
-#: src/controls.6/ImageInfoDialog.qml:136
-#, kde-format
-msgid "Could not edit the tag"
-msgstr "Impossible de modifier l'étiquette"
-
-#: src/controls.6/ImageInfoDialog.qml:159
-#, kde-format
-msgid "Remove"
-msgstr "Supprimer"
-
-#: src/controls.6/ImageInfoDialog.qml:160
-#, kde-format
-msgid "Are you sure you want to remove the Exif tag %1?"
-msgstr "Voulez-vous vraiment supprimer l'étiquette « EXIF » %1 ?"
-
-#: src/controls.6/ImageInfoDialog.qml:171
-#, kde-format
-msgid "Could not remove the tag"
-msgstr "Impossible de supprimer l'étiquette"
-
-#: src/controls.6/ImageInfoDialog.qml:192
-#, kde-format
-msgid "Comment"
-msgstr "Commentaire"
-
-#: src/controls.6/ImageInfoDialog.qml:217
-#: src/controls.6/ImageInfoDialog.qml:374
-#, kde-format
-msgid "GPS"
-msgstr "GPS"
-
-#: src/controls.6/ImageInfoDialog.qml:226
-#, kde-format
+#: src/controls.6/ImageInfoDialog.qml:422
 msgid "Latitude"
 msgstr "Latitude"
 
-#: src/controls.6/ImageInfoDialog.qml:237
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["07607d609f9a3592484e9a0eace33d5a5530379335466648e41279517f7d5859",
+# "contextual:0164a7831d80fb0a4588de5a01dbabbdcfec40ebf8eda914b79f99f7b2f882de"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:265
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:334
+msgid "Lighting"
+msgstr "Lighting"
+
+#: src/controls.6/ImageInfoDialog.qml:451
 msgid "Longitude"
 msgstr "Longitude"
 
-#: src/controls.6/ImageInfoDialog.qml:273
-#, kde-format
-msgid "Could not save the GPS data"
-msgstr "Impossible d'enregistrer les données GPS."
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9d77a24d0f4c91a2e968ca607e49dd3b15d5489f66a5bc81fa72803b32443419",
+# "contextual:8a3c8e5e97e8cad865ff72af562377abf1fd8c059ef1c923c937452e1727f059"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:22
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:498
+msgid "Luna"
+msgstr "Luna"
 
-#: src/controls.6/ImageInfoDialog.qml:287
-#, kde-format
-msgid "Details"
-msgstr "Détails"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["675b6fb0ecf5136096dbbdc66e014051c97fa11d7ffdb81fbb44e4129a4ae072",
+# "contextual:3c92679fdedd8e51709e4358a63c09b5e6db822eddbd84a73fd1b21dabc8139d"]]
+#: src/controls.6/ImageInfoDialog.qml:412
+msgid "Make sure the image is writable and supports GPS metadata."
+msgstr ""
+"Vérifiez que l'image est modifiable et prend en charge les métadonnées GPS."
 
-#: src/controls.6/ImageInfoDialog.qml:288
-#, kde-format
-msgid "File information"
-msgstr "Informations sur le fichier"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6f00156cec078cc0c6c207117b68104f4e0e06cf67a3eebc6398b2c7f5248f45",
+# "contextual:381d12d98f93258999d2263caf5adea52fb88d0fa2cef1343e6cc41848ae875e"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:20
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:496
+msgid "Mono"
+msgstr "Mono"
 
-#: src/controls.6/ImageInfoDialog.qml:336
-#, kde-format
-msgid "Comment & Description"
-msgstr "Commenter une &description"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["363e04e91a4c97d82e356bdcabe6466ed390def3cb19da54f3942c5405a27be8",
+# "contextual:ac9722762d51cfbd983d7e94612167c4e1918e0cbd20d8d677e589711de75e16"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:19
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:495
+msgid "Noir"
+msgstr "Noir"
 
-#: src/controls.6/ImageInfoDialog.qml:354
-#, kde-format
-msgid "Add Comment"
-msgstr "Ajouter un commentaire"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["bb0fe87a8224e4683a60e7ea499f375e9cfd06c5abb1439e83b1c70f95b7beef",
+# "contextual:d384f86893ab5f3c9b3f53e80ca2e6693b4f9c57116d5271eec794184e5dc46d"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:55
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:545
+msgid "Noise Reduction"
+msgstr "Réduction du bruit"
 
-#: src/controls.6/ImageInfoDialog.qml:361
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["37e3b74293c02244fbcab2acc921dcc65192fc5d17e90895ff247c45f2672c2a",
+# "contextual:ade73dd9aa2d612c23585d69a4df7814acad38e86456b8d0fc023a6139f4ebc9"]]
+#: src/controls.6/ImageInfoDialog.qml:423
+msgid "North-south coordinate in decimal degrees, from -90 to 90."
+msgstr "Coordonnée nord-sud en degrés décimaux, allant de -90 à 90."
+
+#: src/controls.6/image2text/OCRPage.qml:52
+msgid "Read All"
+msgstr "Tout lire"
+
+#: src/controls.6/image2text/OCRPage.qml:40
+msgid "Read Area"
+msgstr "Lire la zone"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["cd4e2ea5f6a94ff8b1e2d403c6103a4a004a3e0259a2f377a43f4ade640dd0e3",
+# "contextual:44a64a4666ba484761e56c368701ed72845a1f9bbec55f0b55a374d67b8c45f9"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:343
+msgid "Recover detail and light"
+msgstr "Récupérer les détails et la luminosité de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["55077dee8e9f6f3030360a69e902d618e03cfe1881d5b02985368b8ac56edba1",
+# "contextual:c95b8e54f46cd165d81e87a6d740fa01320a670054c4236aee86781c498a4523"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:545
+msgid "Reduce image noise"
+msgstr "Réduire le bruit de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["a2f669021e04c3bab572d690cd4c18b19978a893cb2d1952b5ac6f4abaab7512",
+# "contextual:c6d014e1d05bc4dd1132b0f4d62def2605e024436163c674b2587e65b65a9fd5"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:536
+msgid "Refine image definition and edges."
+msgstr "Affiner la définition et les bords de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["2fe9ae108adbc5117b0cb81f97ca31a1860ded05e75d5eff1e754ac32fff0c01",
+# "contextual:6195cd4af6137055f654f27ddae63fe67fe14b1106b865f19968ba202b7c3713"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:267
+msgid "Refinement"
+msgstr "Raffinement"
+
+#: src/controls.6/ImageInfoDialog.qml:261
+#: src/controls.6/ImageInfoDialog.qml:265
+msgid "Remove"
+msgstr "Supprimer"
+
+#: src/controls.6/ImageInfoDialog.qml:582
 msgid "Remove Comment"
 msgstr "Supprimer un commentaire"
 
-#: src/controls.6/ImageInfoDialog.qml:375
-#, kde-format
-msgid "Geolocation tags"
-msgstr "Étiquettes de géolocalisation"
+#: src/controls.6/ImageInfoDialog.qml:626
+msgid "Remove GPS info"
+msgstr "Supprimer les informations GPS"
 
-#: src/controls.6/ImageInfoDialog.qml:380
-#, kde-format
-msgid "City"
-msgstr "Ville"
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["e95ce5831f3833312f117c011f7f5b8fdf8c933014b84f51cc7f8d460136b01c",
+# "contextual:629ac03f78de5d9a7774cf708cfb0127d426a86fa7d45d14916df79973992fd7"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:563
+msgctxt ":button Rotate an image 90°"
+msgid "Rotate 90°"
+msgstr "Tourner de 90°"
 
-#: src/controls.6/ImageInfoDialog.qml:392
-#, kde-format
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["29a7a653d9549132c20e3710ca520cb64a83ca6b2b8f4e6578e0a6e58468ecd7",
+# "contextual:4ac3eaec9bb2e68077d0e94e3e660bce1f703a5dde10839bc605b95ab4007eae"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:166
+msgid "Rotate the image to level it"
+msgstr "Roter l'image pour la mettre à niveau"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["993f024b650eaf0f1c64118f6033c44b7c98d220539bcb51454ca578f6f2b477",
+# "contextual:f1da0c815505affa1917e4321ac7fdb2dc74be49d37bde8e71dbb870dbf543bc"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:46
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:424
+msgid "Saturation"
+msgstr "Saturation"
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:206
+#: src/controls.6/ImageInfoDialog.qml:147
+#: src/controls.6/ImageInfoDialog.qml:390
+msgid "Save"
+msgstr "Enregistrer"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["45951f6ac18435ae2d2cb098a99ff741c34afbff0d26d3273a61a6b9ab95d0b6",
+# "contextual:25a7f4a91ae6f50f27f0037326d26f7f624b99571af34406392e1575ed944131"]]
+#: src/code/modules/editor/src/controls/ImageEditor.qml:205
+msgid "Save Changes"
+msgstr "Enregistrer les modifications"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["1a3c6ba73202887cff7d5049c84eebe58c65ba0d82172c371dc7eeb1791d78d6",
+# "contextual:c4fee5ddc7753acae05937432c17f3842000306f0b891662afada96e19146eb7"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:493
+msgid "Select a color preset"
+msgstr "Sélectionner une préréglage de couleur"
+
+#: src/controls.6/ImageInfoDialog.qml:613
 msgid "Set GPS info"
 msgstr "Définir les informations GPS"
 
-#: src/controls.6/ImageInfoDialog.qml:405
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f872f7684e08935e04323543e0b1f6b40ab1251f0fd5752f026560cb7dfc0812",
+# "contextual:10329b40943a75377a6b9b7456f6ef382e0134ab4509f34dec67555aa0d7b8d1"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:547
+msgid "Set the black and white threshold"
+msgstr "Définir le seuil entre le noir et le blanc"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["4ad382d4924facf9e399424bfd0c12e92f4f1613126db44163d35c4a3605ece7",
+# "contextual:5a2bf8357a828a4b563a477a5ceefb2c0c3de1af0e745b979576ea53e8cfe599"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:348
+msgid "Set the darkest image values"
+msgstr "Définir les valeurs les plus sombres de l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b9d63f1f1593c9e7161c76245fdc77b20ea5a9c8f7d301a09163c698f14be006",
+# "contextual:94fcade72a8e3dfeb2d866cf00d8b19ba1821cac8de9e101b3f3802a27d48a45"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:39
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:345
+msgid "Shadows"
+msgstr "Ombres"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["54b09931675972fa42c673dbe6662338b127ff99b6c2313cda660d1fae21978c",
+# "contextual:dc0d6ba6ebad1e757bccdc645656c0d0f0831b98e4edd635c0a4221ad4c6a6c6"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:53
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:543
+msgid "Sharpness"
+msgstr "Acuité"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0d2a63dafa2d179a98f3aa139817c7e1749bed28a7de25b65617b4264856b764",
+# "contextual:b1bbb96c74b77bb2e8e5f57e2e7513102f2f49704e1f11c8c12e50c75545f6d7"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:428
+msgid "Shift the color hue"
+msgstr "Déplacer la teinte de la couleur"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["717f6c52677e6c012911d641446ecb2b57896121f3d3ce326d39a538a980a627",
+# "contextual:fbd4d335d152af25f5961537a8148d76f76222e704ea9c0a30366a948381017a"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:548
+msgid "Soften the image"
+msgstr "Adoucir l'image"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["c73237b94294133564a9610356712a8057f2acdfcfd9cec74c62951da23c241f",
+# "contextual:3f367bde81d2d3be31d31a9562d879b28aaa69974d42b29eaa19596491afe8b9"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:165
+msgid "Straighten"
+msgstr "Ajuster la ligne droite"
+
+#: src/controls.6/ImageInfoDialog.qml:172
+msgid "Tag key"
+msgstr "Touche d'étiquetage"
+
+#: src/controls.6/ImageInfoDialog.qml:194
+msgid "Tag value"
+msgstr "Valeur de l'étiquette"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["0aa41150aa011d766251fdc156c102118d339d2faa72c8b09c66131d11a554f0",
+# "contextual:da2d08e1351227fbd2721f59758bc5850ad410778ca30bc3220b7936210f4327"]]
+#: src/controls.6/ImageInfoDialog.qml:326
+msgid "Text stored in the image's Exif metadata."
+msgstr "Texte stocké dans les métadonnées EXIF de l'image."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["d28cae483c823759a40f997c78b283920e2cc91353614c15e0bee8346820b28f",
+# "contextual:10329b40943a75377a6b9b7456f6ef382e0134ab4509f34dec67555aa0d7b8d1"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:547
+msgid "Threshold"
+msgstr "Définir le seuil"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["9a054a2c60a545f768a675cf1270b10a4fe0f7d348af15aeb9eec3c37adab0fa",
+# "contextual:ab874f33119dbdc3db4eae281cbe5bd3c665d9298fae9c13b102c9fc7c0e3c9c"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:49
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:427
+msgid "Tint"
+msgstr "Teinte"
+
+#: src/code/modules/editor/src/controls/ImageEditor.qml:171
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:155
+msgid "Transform"
+msgstr "Transformer"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b7fd1c957706c32db421eec7a9c7c9184d0bbbb83a064050cbf5cb7e06ae6a89",
+# "contextual:79a2d1dc22069ae75772f394a2e307ee87f4c08fdf600679f1c7eed2fe59ace6"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:23
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:499
+msgid "Valencia"
+msgstr "Valence"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["b08e6dbf77d480789b587935e133cd572e0f0bdaacce7807247dc7c1241dcc09",
+# "contextual:fc25294f0320534f5bae5efcdfee63949028866dcb5679338f67c42434a87d79"]]
+#: src/controls.6/ImageInfoDialog.qml:195
+msgid "Value to store in the image for this tag."
+msgstr "Valeur à stocker dans l'image pour cette balise."
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["24901fd58ae797aa1e609b3059a1a879624ec522d463fd46a3ab9c732ff29f48",
+# "contextual:b50392cf45a3da230d74da1c82f43066f31109785a4a9dc6f97054a37efde714"]]
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:267
+msgid "Vertical"
+msgstr "Ajuster la perspective verticale"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["54d47a0d2595fb1346c927833fc49e9d6cf47582a6cb609b2962da35da280174",
+# "contextual:c9276856bf5f5ea012a3c0263d2cfbae65acb278896f245424ed3374f8cdb179"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:47
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:425
+msgid "Vibrance"
+msgstr "Vibrance"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["f841c2080740a34465683eeae705a6eeae76a16e8ab0dfad9874aa51b477c84f",
+# "contextual:5f3ec56b98dbd5e2fc6e7e9245e5fae106a720a2268a836a5e27d86c83376bcf"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:56
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:546
+msgid "Vignette"
+msgstr "Vignette"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["6b6c04824ec2b2b847419f693ead01cf62e607512cbfdc1708b64f3700ba6e71",
+# "contextual:7ac786fbd3faa7845a0c4e4d7116c9aa1740fe60d18acf5eb2f933a07758b215"]]
+#: src/code/modules/editor/src/controls/private/ColourBar.qml:48
+#: src/code/modules/editor/src/controls/private/TransformationBar.qml:426
+msgid "Warmth"
+msgstr "Chaleur"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["407d77fa5b73ed89a69f1ef804fc4a15446d39ec8ae620fbae00cec92730bfa1",
+# "contextual:63ff792fbd7268a6efc9e76a38591a1b4a6a6f5d6701d6ad6d38063adbf241ee"]]
+#: src/controls.6/ImageInfoDialog.qml:462
+msgid "e.g. -0.1278"
+msgstr "Par exemple : -0.1278"
+
+# Machine translated by TolkTolk.
+# TolkTolk records:
+# [["5d7ea85c714cc50e0149d50742f74b54af5aa5c629ccdf69d83d8e126b83173a",
+# "contextual:68443d1f570878ee4715f92afcd64f443d91344e8a1f2470f8653817b1851b23"]]
+#: src/controls.6/ImageInfoDialog.qml:433
+msgid "e.g. 51.5074"
+msgstr "Par exemple : 51.5074"
+
 #, kde-format
-msgid "Remove GPS info"
-msgstr "Supprimer les informations GPS"
+#~ msgid "Layer"
+#~ msgstr "Calque"
+
+#, kde-format
+#~ msgid "Filters"
+#~ msgstr "Filtres"
+
+#, kde-format
+#~ msgid "Select a color and thickness for the border effect."
+#~ msgstr "Sélectionnez une couleur et une épaisseur pour l'effet de bordure."
+
+#, kde-format
+#~ msgid "Border color"
+#~ msgstr "Couleur de la bordure"
+
+#, kde-format
+#~ msgid "Border thickness"
+#~ msgstr "Épaisseur de la bordure"
+
+#, kde-format
+#~ msgid ""
+#~ "Before closing the editor, do you want to apply the changes made to the "
+#~ "image or discard them? Pick cancel to return to the editor."
+#~ msgstr ""
+#~ "Avant de fermer l'éditeur, voulez-vous appliquer les modifications apportées"
+#~ " à l'image ou les supprimer ? Veuillez sélectionner « Annuler » pour revenir"
+#~ " à l'éditeur."
+
+#, kde-format
+#~ msgid "Cancel"
+#~ msgstr "Annuler"
+
+#, kde-format
+#~ msgid "Back"
+#~ msgstr "Retour"
+
+#, kde-format
+#~ msgctxt "@action:button Change image brightness"
+#~ msgid "Brightness"
+#~ msgstr "Luminosité"
+
+#, kde-format
+#~ msgctxt "@action:button Change image saturation"
+#~ msgid "Saturation"
+#~ msgstr "Saturation"
+
+#, kde-format
+#~ msgctxt "@action:button Change image contrast"
+#~ msgid "Contrast"
+#~ msgstr "Contraste "
+
+#, kde-format
+#~ msgctxt "@action:button Change image blur"
+#~ msgid "Blur"
+#~ msgstr "Flouter"
+
+#, kde-format
+#~ msgctxt "@action:button Change image hue"
+#~ msgid "Hue"
+#~ msgstr "Teinte"
+
+#, kde-format
+#~ msgctxt "@action:button Change image sharpness"
+#~ msgid "Sharpness"
+#~ msgstr "Netteté"
+
+#, kde-format
+#~ msgctxt "@action:button Change image gamma"
+#~ msgid "Gamma"
+#~ msgstr "Gamma"
+
+#, kde-format
+#~ msgctxt "@action:button Change image threshold"
+#~ msgid "Threshold"
+#~ msgstr "Seuil"
+
+#, kde-format
+#~ msgctxt "@action:button Mirror an image vertically"
+#~ msgid "Flip"
+#~ msgstr "Retourner"
+
+#, kde-format
+#~ msgctxt "@action:button Mirror an image horizontally"
+#~ msgid "Mirror"
+#~ msgstr "Dupliquer par reflet"
+
+#, kde-format
+#~ msgctxt "@action:button Rotate an image 90°"
+#~ msgid "Rotate 90°"
+#~ msgstr "Faire tourner de 90 °"
+
+#, kde-format
+#~ msgid "Edit"
+#~ msgstr "Modifier"
+
+#, kde-format
+#~ msgid "Editing Exif tag"
+#~ msgstr "Modification en cours de l'étiquette « EXIF »"
+
+#, kde-format
+#~ msgid "Could not edit the tag"
+#~ msgstr "Impossible de modifier l'étiquette"
+
+#, kde-format
+#~ msgid "Could not save the GPS data"
+#~ msgstr "Impossible d'enregistrer les données GPS."
 
 #~ msgid "Are you sure you wanna cancel all the edits?"
 #~ msgstr "Voulez-vous vraiment annuler toutes les modifications ?"

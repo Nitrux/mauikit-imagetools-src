@@ -75,3 +75,7 @@ prefix.sh
 .cache
 .idea
 /cmake-build*
+
+# Generated application translation catalogs.
+!/translations/
+!/translations/Translations.cmake
