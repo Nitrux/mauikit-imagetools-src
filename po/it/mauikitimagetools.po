@@ -24,7 +24,7 @@ msgstr "Aggiungi commento"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["4ad538869d3acbdca9a9365dccc38c355c49c567062b398333296da87e834b39",
-# "contextual:1f2a1d0a33116c7a537b090bfb9a40de953036d29735781eefbb66fe1923df60"]]
+# "contextual:7755e8131ee2cd37839130a991877f002803b592ff0fd6b291aa57f9be4f1944"]]
 #: src/controls.6/ImageInfoDialog.qml:112
 msgid "Add EXIF Tag"
 msgstr "Aggiungi etichetta EXIF"
@@ -32,23 +32,23 @@ msgstr "Aggiungi etichetta EXIF"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b3276317f239562454b56126a1b42b0566eed35d12e00ec9821b959e9260ce06",
-# "contextual:5015e8d5044c3bda7cbc25ea3a60befce6cc62efa5d23c46feba44b82e7ccf32"]]
+# "contextual:dbdbc4eda7cc856f58e0a11285176d0afe1ac457f45a5b7b89fecffb32006e14"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:695
 msgid "Add a border around the image"
 msgstr "Aggiungi un bordo attorno all’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["ebfbf18ee930b9004507adcf16157aeecafa356487396cf33a5352b0d4e7e4d7",
-# "contextual:42c6eff80be2220017e9652824c3ce15bb614321bdfd292259d25fb51a8495c2"]]
+# [["0f43fa45f80ae97a335c7481eaa4536530cb4bd3974b17907b843a86ebeaed42",
+# "contextual:571a982ee9c727482e1ddd2c122d28a5600fc6a921211fe32e183fcbd8074763"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:617
 msgid "Additional image effects."
-msgstr "Effetti aggiuntivi sull’immagine"
+msgstr "Effetti grafici aggiuntivi per le immagini."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3b8f33fd56b578c194655c76928ad76e32e59fe76ca8d951d5c627e66a5cdf27",
-# "contextual:e4acbd4a5f943122315bf9568c75d574e9e58ecc3d9f1ca299da60e4aad3ce77"]]
+# "contextual:e473c5b83f12c5db0763e01082e176b33553aa7c50b70b945eb905e1027f5232"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:27
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:503
 msgid "Aden"
@@ -56,128 +56,128 @@ msgstr "Aden"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["0ec4025423e40ccbd7bbddabc37c89e8cee48a81e46d738ee11d9b0cb6f67fd3",
-# "contextual:d2457078c4f9ced6c461c7f04ee8f91ab0a495fb4b04d5f59eebdb17501d21fa"]]
+# [["694367d0f2724e62381956e578ab175e7451dc7c6176640e85d63318d184a35a",
+# "contextual:a8b85dc6fa2b615a7672f4d3b25f72ad780fd532ed8dc24ca7e3b694f36a6aab"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:417
 msgid "Adjust color and tone."
-msgstr "Regola il colore e il tono dell’immagine"
+msgstr "Regola colore e tonalità."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a9a2e077c2c95a6eca2ef3b3d95bdd5d162f83ff95881537fb95b49465b58520",
-# "contextual:15679fc736f594f5aefdf0c8d8e385126f7d0b584351a828d6933446c13b92b2"]]
+# [["d1adc9cae0d0691e4c25ebf8d5dc834533c2a64707ed1d16eead1da49ec12374",
+# "contextual:a1a15a737a0f60b4c2182f48a873bb5d2d4a72b25b74d008a31dd1c4f2150ca6"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:424
 msgid "Adjust color intensity"
-msgstr "Regola l’intensità del colore"
+msgstr "Regolare l’intensità del colore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["82ce417d5456874ce4068d7a02f4b06bbd68477e5107b210963281f4fde511d3",
-# "contextual:0df9f0a71916a4c473a4f7ab6cd74ac23f552c2869eaee25321f8310a9958476"]]
+# [["0e7a0d61cc6da29dcbb18e07f5a26769534c1737424a022742d9f1d30b35b000",
+# "contextual:c308f3bc8ec2b8c35616336fa55ce7b0ebfea53f859c6a20bf16ed03d04fe033"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:429
 msgid "Adjust midtone luminance"
-msgstr "Regola la luminosità dei toni intermedi dell’immagine"
+msgstr "Regolare la luminosità dei toni intermedi"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2bad5cb603de0c0655ae75bfbee964843d961faac69b53760c830c832cd4448c",
-# "contextual:170db6f354c93504d85a75c17ac403b0f3f720f7395daec960ed0501b73873b0"]]
+# [["f7f4d5c611392653e027408bc7741eef09155945e5be402a455ec0e9c3621958",
+# "contextual:ca27f152c6ee70f7b58217855f072e96540af7085c99bdc88da2e6a3082dfdb7"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:425
 msgid "Adjust muted color intensity"
-msgstr "Regola l’intensità del colore attenuato"
+msgstr "Regolare l’intensità del colore attenuato"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["87bbbacc2001cd42b547e3a9c76a5bc496b66156fcd92812e31f64ea69837d1f",
-# "contextual:64eaca363c737aa2efb47b882a33dcd9eef6e419db12934934fd0d0f03a4bdb1"]]
+# [["6e4395f225bbabad4b982a0978ac6eda73b72d73b101c87791d3f7e0a058a06d",
+# "contextual:3d285299ae34fc3f2ce6d730f9aabe3b44000def80a793a267f5871612115746"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:344
 msgid "Adjust the brightest areas"
-msgstr "Regola le aree più brillanti dell’immagine"
+msgstr "Regola le aree più luminose dell’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["63058da0e5d01b8ca5c36c00848e5630dbcd2f42a9c7818a647f15d57b8199a9",
-# "contextual:14af4082c8fc2b08c2038ebf625f1dd668a87376bc76a403c67ed41a48bdd0b6"]]
+# "contextual:4469c01e14d7fefb8ec2292e26792cf00fe82eba6c089dd9cbdabc47f5452cbb"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:345
 msgid "Adjust the darkest areas"
 msgstr "Regola le aree più scure dell’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["3d4a9258eb90d9658e362895c84894cd411c082e70d70bf7bd04033743c5a1ca",
-# "contextual:7a147a80f9aa022526de9cf6e4655273c53c2040bd4d6ec53e30d8aa7e10b992"]]
+# [["20ea5ed440af3a327f470dcec06cfad6e755990bf288dd976e02651df6e2ab0b",
+# "contextual:02b6d3ed3af7d9067e93d230a350e0f730d1abdf51df464c9485d042a3d6b6c1"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:347
 msgid "Adjust the difference between light and dark"
-msgstr "Regola la differenza tra luci e ombre"
+msgstr "Regolare la differenza tra le aree chiare e scure"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["595333e0ad6b38bb8b4a9dbe9464a025c61c4601915f0f64d5eb79b6258f247a",
-# "contextual:fca3b141e5555c8872e212647f7c1cc210c8578819087645ab33db586fd28f30"]]
+# [["b007fded9ca779aae42d2aaf978b1076752c3e2f882ed01356735c3ffca976fb",
+# "contextual:1042835a0b7340eb61d31cebd2ef7af5ca0e41fcb35d2d5f50e62cb08edc7e79"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:427
 msgid "Adjust the green and magenta balance"
-msgstr "Regola l’equilibrio tra il verde e il magenta"
+msgstr "Regolare l’equilibrio tra il colore verde e il magenta"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a75a07a98064389eb3d1bc00fd3c77861ba75ca156b880fd71e1df8d6066a367",
-# "contextual:d74c046e41500f15c7aa18c5595720b208ff2bffa6a44e2e0944bd96cdada07a"]]
+# [["a7257be850335aead19a00d5077d9748d2d7329baf98644c99c179cce92c937e",
+# "contextual:0231b088db0a4dab1571c834e1e1745234d60135034eea98faa7d71acab8d24b"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:217
 msgid "Adjust the horizontal perspective"
-msgstr "Regola la prospettiva orizzontale"
+msgstr "Regola l'angolazione orizzontale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["aeca50e4142782b19962a1847db25f8ad4fa80925ce5c6fee7c00326fa6d279f",
-# "contextual:ba6e134c8af969b25abdaf85c6f39535f1e1232263a3a4d9a276cc09d6fac38c"]]
+# [["3f441c9644a2a0eaa5c48f51e5292701e7f62a5ba10add4e63205811c8a27723",
+# "contextual:6ba53eab13c37fa60b74649b58cc01a7efcd78f7d962a8f69c6399fa7b9ed970"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:346
 msgid "Adjust the image brightness"
-msgstr "Aumenta o diminuisce la luminosità dell’immagine"
+msgstr "Ajusta la luminosità dell’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a5aab13b8547f014301cd2e5b669c732478a5713e4ab901d8bc0a510d0e43b4a",
-# "contextual:c9473bc370db3a4f627405fa1154385a4c2d6b1d54487543b526d043cf4e8e39"]]
+# [["4f732dc2cfa5b14805c92e63ac17007a9fc2fd2d4afbd35d22e1869136dbfed0",
+# "contextual:071c80deb9addb461ad489b9d89e2078da9bbf06e4bc797bf0e9a4c8b814ed30"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:335
 msgid "Adjust the light and tonal range."
-msgstr "Regola l’intervallo di luci e tonalità"
+msgstr "Regola l’intensità e la gamma cromatica."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["b28fa922b77a062bb8deacd9b673311454f49edda661584b1178b9bc9433314b",
-# "contextual:49c347367b02706ecdb19552070a3f5f0bae25419ba642cbe0cc0ed42499b375"]]
+# [["d89c1d69f75b2ce9d9c9afd50839598215a5bfe0859220d6f273438c9436ed6f",
+# "contextual:fff4c8cff09645d427e7aa8eb3eb13eb1efcb9b0eb8803ad83fb7cfd344f4945"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:342
 msgid "Adjust the overall lightness"
-msgstr "Aumenta o diminuisce la luminosità complessiva dell’immagine"
+msgstr "Regola l’intensità complessiva della luminosità"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["95619b381d145938e8825052bf3052256c77771bab6c675e210f71813034c700",
-# "contextual:84ef8998e6b303289731d878e95a96b5b5215a2ee1b296400e57debe20cdf552"]]
+# [["88f4b95a7780c1700562aaf89a920df8294af0ba5514d3e4c731921d1574894e",
+# "contextual:1597cf3692ac25b5334900708513329a7cf61461a1fd918b2585d03004e433b8"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:268
 msgid "Adjust the vertical perspective"
-msgstr "Regola la prospettiva verticale"
+msgstr "Regola l'angolazione verticale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["2c26b725670979fd45c54f4b421f95b4a3480ecf47e6e766d9dd91a6ed2de066",
-# "contextual:b1a03321dfed035f278445a3667993a0fa2dd717a811f12a57df4664e5b1adcb"]]
+# [["11c8811d4a315a9aaea40fb0f2f309810b6b6180e5f85d4c640920bd36fc7a43",
+# "contextual:dc2f93c16b383343fc4deda237fa627671044bdcbaa3f9ad3f68363fdd889bb2"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:426
 msgid "Adjust the warm or cool tone"
-msgstr "Regola il tono caldo o freddo dell’immagine"
+msgstr "Regola il tono caldo o freddo"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f844bb5e69162775eae53c3464047e079a8013ff82ac463e96f2cc7b274c6bb9",
-# "contextual:fca5a978bef5f972f80eb5ee24875d2c92f61825bcda39a48aa0e286505c2cd7"]]
+# [["64e57c14b4b471b3d34026a52c1717537f3b862bb65cd1f70dde24c2a2b9e699",
+# "contextual:9e15a5d421bce3ef4bb48c1c97d369c353d68fe36c93297f2259e7042f60de60"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:572
 msgid "Advanced"
-msgstr "Avanzate"
+msgstr "Avanzato"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d808c14e4f4c375de918ad64e566c34caec33e4daee5841e09666a1c1941ad16",
-# "contextual:952d7a8e9d602931d089fcbed42c9ba757e634fa8d7f1e996d0b0d8d1f887292"]]
+# "contextual:5fc54b06444c0810b78a1ee4586cd8ce534b1f240d19a8d52b3e37111b0e5928"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:482
 msgid "Apply a predefined color treatment"
 msgstr "Applica un trattamento di colore predefinito"
@@ -188,32 +188,32 @@ msgstr "Sei sicuro di voler eliminare l'etichetta Exif %1?"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["8a06559a83ee1ecbd341fc5fda0814af957b378c32e28f7a4ed9db3c17b86a98",
-# "contextual:50eeec41003e978fcfc1ea592bcb526e885ad2909b0e77ed225b16f9f779888a"]]
+# [["9f15c98bcd325d12985bff33f9d95555619c7d9e873aa266aaf07048f4811855",
+# "contextual:891a4647c250851de668bd78d3711dc4ebc7b76cdd59d683118753c2cb838985"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:224
 msgid ""
 "Before closing the editor, do you want to save the changes made to the image"
 " or discard them? Pick cancel to return to the editor."
 msgstr ""
 "Prima di chiudere l’editor, desideri salvare i cambiamenti apportati "
-"all’immagine o scartarli? Seleziona ‘Annulla’ per tornare nell’editor."
+"all’immagine o scartarli? Seleziona “Annulla” per tornare nell’editor."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d63f21889e8ba1dea6f441fe4372c51c5ce18fe9eacdb1ed2ce13c46c1e9296c",
-# "contextual:aa019d1d4699a58cf31383e3cf2018b93177ad60b03dca4c1155b5c9dd1ac934"]]
+# [["8699b249d491b6d4720337e114003e5939f16e567bd876b8efe9e1e846540d46",
+# "contextual:ec0efbca9f0f6c18bed6ebf9c9c9edaab2fae25ea6479ef4ae55df1bc94dd4ef"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:42
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:348
 msgid "Black Point"
-msgstr "Punto nero"
+msgstr "Punto Nero"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5cf385ab044f2dfeff814600383fa3a22d206134f30e7c440de27fe7aa1bf641",
-# "contextual:1f6e272893dbf1cc4d1430a835906013245163aa9878ad16c77fe0ab090d026b"]]
+# [["7d721da4ecc9547d8fe223ef92b85e4402431b210694b4a296b5859487bb6429",
+# "contextual:d56977f4ca06c0c817ef3759d1ee8cbdac5a5e28d6ee6e392d6151e43ec06a42"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:660
 msgid "Black and White"
-msgstr "In bianco e nero"
+msgstr "In Bianco e Nero"
 
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:694
 msgid "Border"
@@ -222,7 +222,7 @@ msgstr "Bordo"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["48f971e2c07b3f3e192fe1229821275031616ff735e2189043b041a1517b11a9",
-# "contextual:a2b7c363ec5247170db72b997a004dc5fd12319145ed8f842fcd6a637efbc3b7"]]
+# "contextual:885a9a4410694e5dd0f62fd76e339da9bd061c74176a11f4dab97bcd0dbdc0a1"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:40
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:346
 msgid "Brightness"
@@ -231,7 +231,7 @@ msgstr "Luminosità"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["71e544d5338223473e96a94ff3616c1b98ee0834ccee57a86a0929bf37fc7f3b",
-# "contextual:6061582c41fa924e341fb7900dd53e4dd4d7460f1664be18eb65dbcdd5410fe2"]]
+# "contextual:56b091108b4eb421e0ae4f443085f916cf4b22d250bac80a7bf751667799753f"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:37
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:343
 msgid "Brilliance"
@@ -239,21 +239,21 @@ msgstr "Brillantezza"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["e123815efce9830f7187a0fa15e182ce9fd5a34bd0bda895c7079a1da85f1896",
-# "contextual:588bed21499f557810d14e77b403422c0f969670fe146881d1c9798f3d08ee41"]]
+# [["54f020e3c08cf6c9b67fa0afbb7179653b43400bfb68efa8060dabce90adb96f",
+# "contextual:8c3327060809d2eae36c2346ace8f1ebb9727f726fa47123daab0f706b52161a"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:156
 msgid "Change the image perspective."
-msgstr "Cambia la prospettiva dell’immagine"
+msgstr "Cambia la prospettiva dell’immagine."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["8b039a1ab68b1957ed0ce74f2306b119b1b751abcd89b114acec359f1ea321ff",
-# "contextual:25b2c3f2b9f8ad43e867e9f61fa3be0da13ce60aab10bfe44b5cd8b7bfbf6850"]]
+# [["1a140f89add0b83bcb444d1c0b7c1eaf81a282bf4f48f61d10d5ef44e7303474",
+# "contextual:5d62f9a2aab0124cefaedcfc691dd0487ab00f5a9aae7ffd0dba75a748e52ba7"]]
 #: src/controls.6/ImageInfoDialog.qml:163
 msgid "Check the tag key and value, and make sure the image is writable."
 msgstr ""
-"Verifica la chiave e il valore dell’etichetta, e assicurati che l’immagine "
-"sia modificabile."
+"Verifica la chiave e il valore della tag, e assicurati che l’immagine sia "
+"scrivibile."
 
 #: src/controls.6/ImageInfoDialog.qml:601
 msgid "City"
@@ -266,16 +266,16 @@ msgstr "Colore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["9a9cd871207f89a1e14d3deebac342d3b1f2ecbbda46628278f020c9454be103",
-# "contextual:78ab85e0d720c955221176c113e27431cd69e94fe5a3398bdf8c51f187d60303"]]
+# [["586d0c2e7b11e88c8fc62f9d80598d437a07e4811f29a12df93c457431a6d1ca",
+# "contextual:35d8d4ebbb0210c5cb73637196b5c14d847e99933ad6d7d5e88832d980ab558d"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:481
 msgid "Color Preset"
-msgstr "Preimpostazione di colore"
+msgstr "Predefinita di colore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2962cf83806379ed3a4e3f6d2285fee1a54f839e0c8874eea74174f2930c02a1",
-# "contextual:e2fc15273db28f60e3e6d1e11586c391f3877a2a51b1b0579808a2d840f87e4e"]]
+# "contextual:115f3d1d229795fcdd633e8bddefb58dc86ca26e2ddda1020e15cab18a053914"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:180
 msgid "Colors"
 msgstr "Colori"
@@ -296,7 +296,7 @@ msgstr "Configura"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["5fc75196259471fa5b1dd661aee2e9aa8e6fff625d7cc50cbdc276893d83d602",
-# "contextual:e1cbf945ededbba851cb17a27bf841ae7dc0a58655955614c2703c3b3f6384c7"]]
+# "contextual:f8c721907900679f83a44711176bcbe626080cda7d65f78734a889574c11004a"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:41
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:347
 msgid "Contrast"
@@ -305,18 +305,18 @@ msgstr "Contrasto"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["ca9e5f4faac15921e7d4d4d493bba571d46dd5bb3b5c9ff814492cea3d93e5bf",
-# "contextual:a1733bda6f734dd9715bbe1f8d67806074d7daac1a5cd52102f2b5855a67d35c"]]
+# "contextual:64a10c9a79c80ef6dd22ac23df88dc5af82a51ad10ae1a259691ff4cb50c8def"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:661
 msgid "Convert the image to black and white"
 msgstr "Converte l’immagine in bianco e nero"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["bc2ac2ddb80de9825ad0f9e50506566e7258e86033c002833607b7a8c54678d7",
-# "contextual:850af6bca62569b9dc5c18fa2ac1b8f679ed711529f6bd28004f70257ff5d688"]]
+# [["7b65d2fdaf3bc96dc0d020713f5af02bce196f8b1bd86c456bd11f77fdf72fa9",
+# "contextual:0dd456845403060feb18bf7c8c091312d7540e00388a2ac4c5cc0f6ff1720caa"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:627
 msgid "Convert the image to grayscale"
-msgstr "Converte l’immagine in grigio scuro"
+msgstr "Converte l’immagine in grigioscuro"
 
 #: src/controls.6/ImageInfoDialog.qml:274
 msgid "Could not remove the tag"
@@ -325,39 +325,39 @@ msgstr "Impossibile rimuovere l'etichetta"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3ad0cf871551c440eb19c7465c119f3ca0ee8a15da16da7c8425561ee719eafc",
-# "contextual:104d5f82a49a19982ac2e526b68e459ff21b04e1e29d21c169e9f02cf51fc51e"]]
+# "contextual:657558a83e119336a2ef65c9b11c3b1104d906ce66328fe9f783fb81d932f3ea"]]
 #: src/controls.6/ImageInfoDialog.qml:498
 msgid "Could not save GPS data"
 msgstr "Non è stato possibile salvare i dati GPS"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["0370f46a5e25e13372e77f27a289470f386253690e28f2945278103c3a78258a",
-# "contextual:a150cf9e16d45b4093d2cb22200ec5eebdab177a4bc86d9fd1ce4ac5d0c822e0"]]
+# [["927d8eaa0002812b920ae886a2f67fef18860e2ed4290ffe3fae91df17066f6b",
+# "contextual:7ba2404a6b919610f882c6c5fa89ca5444764191cf1dac9c1ef06abe03aa6c2f"]]
 #: src/controls.6/ImageInfoDialog.qml:214
 msgid "Could not save the tag"
-msgstr "Non è stato possibile salvare l’etichetta"
+msgstr "Non è stato possibile salvare l’etichetta."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5e7801856a7940ad21180949bc91c0f1a336b28979a8b8fcd4c24f6806cbd205",
-# "contextual:c6bfb4a6868d86af6a4040c78084f832b8842d3fc4dfdb02393a2660c7f98fa9"]]
+# [["f349b4241067c33dff42119127e0a2f1bdb2a99e4ebc17fc4834e34c9f8e1a62",
+# "contextual:e9995d04eae89457adf776252050fe83585116b143db8d1614662a2358eb7ca6"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:507
 msgid "Crop"
-msgstr "Taglio"
+msgstr "Crocio"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["803fd96698b3c54ab82b74f332e7375697051e4b0313e8e9986fdbd1f0f7d605",
-# "contextual:7e0e364f739bc21a5bcdc174522e4b057969c065abf8db144e095e1c5850cfb4"]]
+# [["3b3e720ea20c249bfa990569d69b8e173cccad8cd7d32204a267b262d0c6b76f",
+# "contextual:76ff2e0045b868eaf13cde1d895abba0d9e68ad8199367e79a395b5eff3f0fbc"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:546
 msgid "Darken or lighten the edges"
-msgstr "Inserisci o rimuovi sfumature ai bordi"
+msgstr "Inserire o rimuovere sfumature ai bordi"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["014212c964b9c5f3b7b50e1144fa67ce7415eb189d76fb5c85d1a0a037b7ff42",
-# "contextual:9faf4b9ea1f964ee6daef447c7fce4534629a6a83b28a65bb38593dd2fbf1c45"]]
+# "contextual:852ddf46ebeb0fdcf7b62b58052167a069b0967ba8d4cdd3f83b5c7ae3514d98"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:54
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:544
 msgid "Definition"
@@ -366,7 +366,7 @@ msgstr "Definizione"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["1a45b008319a26a1a8c65ab5a5a8fa16b8c5826854bacd908b924d4a72f5c261",
-# "contextual:e8e12b958dbcc03c09fac0bae231afdb68a7fb63ff2080165bd256c768d86c5b"]]
+# "contextual:aa6771640b36ecb31ecb30728e9e3319757640cd88df4e63f0aeec29f696fa8c"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:535
 msgid "Detail"
 msgstr "Dettagli"
@@ -377,16 +377,16 @@ msgstr "Dettagli"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["cc121fd681d9e45bc3cef91131f251fd7bfc720653f0c36ef2513b29d7f03863",
-# "contextual:11e7fb0087770e0b89ac3cd2f6a44b7052eaff064105f2ce7f8cb30ca222a9dd"]]
+# [["9c684688e8da6414f188e1308db5c4c350487188e02861b9edfa7f8fd8803e30",
+# "contextual:50fc3741d0382320a3d421fba3ae501cde002d43f357fab98dd7b7ea60ae6011"]]
 #: src/controls.6/ImageInfoDialog.qml:173
 msgid "EXIF identifier of the metadata entry to update."
-msgstr "Identificatore EXIF dell’elemento di metadati da aggiornare"
+msgstr "Identificatore EXIF dell’elemento di metadati da aggiornare."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["6da80230dc675d50a7d56d22667caf829efdd423b4456e38b4e88e6f421a8d92",
-# "contextual:f2c3e0720bb5b726ead98ceed76048b9b768b754d0a0110bd9a36e90e6a0f291"]]
+# "contextual:7e23eba5455c665fc6c715e50e1690a25a26096eb7ae57ad79791ea391ffc467"]]
 #: src/controls.6/ImageInfoDialog.qml:452
 msgid "East-west coordinate in decimal degrees, from -180 to 180."
 msgstr "Coordinata est-ovest in gradi decimali, da -180 a 180."
@@ -394,7 +394,7 @@ msgstr "Coordinata est-ovest in gradi decimali, da -180 a 180."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["11bd90869e1bdc4b64fa7b9bc448fe2c881e76de67cc73245eb974bce4e10a8b",
-# "contextual:1f2a1d0a33116c7a537b090bfb9a40de953036d29735781eefbb66fe1923df60"]]
+# "contextual:7755e8131ee2cd37839130a991877f002803b592ff0fd6b291aa57f9be4f1944"]]
 #: src/controls.6/ImageInfoDialog.qml:112
 msgid "Edit EXIF Tag"
 msgstr "Modifica etichetta EXIF"
@@ -402,63 +402,63 @@ msgstr "Modifica etichetta EXIF"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["fe2fcf4efb8a5a7bd88e4ac2df418e57bcdc6d73600121c3c878e4d63d3be2cf",
-# "contextual:769bcf37ac52f54fe4d75885d2729f7b90860aaf501ad41aba3a78c277d56c37"]]
+# "contextual:ad4afc7878dd9f47310f6cce555a5f5797ae2282680bbb03bbe60d0646109fba"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:616
 msgid "Effects"
 msgstr "Effetti"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["904a8af803e14724f7e2436ab18434c720a4033ed9ab91901e1bbab4a170195a",
-# "contextual:0557e8fa42ce326d046fcb6040bf64c2a8cefe0643c68ca0c81b7a18cdf2a393"]]
+# [["0236ee70b43a933c1e46af2f61ac1ad6cd0e5f7f42d65f3fcf8c6bf5189c25f0",
+# "contextual:badce159aab0ac2d25dea93b6d145c477faf22d0292e43de465176b3f2214186"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:543
 msgid "Enhance edge definition"
-msgstr "Migliorare la definizione dei bordi"
+msgstr "Migliora la definizione dei bordi"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f168fc8b38c1e1df870ab0f340724bb40b71c152776d146234d99c30a5fcfb40",
-# "contextual:4e9f0b0693fb8c5c99f515c6ac918b4b4ffcd7db90deb6daaee5c6a5c5c3d65c"]]
+# [["3b77bb9f6380326419765407e4808dc968faa52c99ed8afad891a32ee9f9d30e",
+# "contextual:8343d11ffa9121262eb9dfe0bf8f46e8aa57eb04fa5707e9edf518b714ba755f"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:544
 msgid "Enhance fine image detail"
-msgstr "Migliorare i dettagli dell’immagine"
+msgstr "Migliora i dettagli dell’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["24023bf543ec144fa4788dbd2685b7147909b6318d0d1205a2f08adf19cac1a8",
-# "contextual:6c0ffb9fc9ba3fb9dbeb5cc1106c62a2958e1f0fd8586c203d41c9e18763c35d"]]
+# [["7c152d2461038cd7b3ca0a74c2a037053d956266696b6de1eb1ecacd62c4ee26",
+# "contextual:0e449551c9c1828724695e78520ce56148162e0c910a3289773208cab4bce92e"]]
 #: src/controls.6/ImageInfoDialog.qml:432
 msgid "Enter a latitude between -90 and 90."
-msgstr "Inserisci una latitudine compresa tra -90 e 90"
+msgstr "Inserisci una latitudine compresa tra -90 e 90."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["fee134c95549257c46eb3b5b23e882f35812e9b8488f8f5ecd83b066bca8c26a",
-# "contextual:726ed3de94c817fd525eb87f02c467be7fcd8ac7b12c641017b369ea934c57ff"]]
+# "contextual:21bc7e3624278a360caaf029e6471d6a5ad30c9615b24bb9f16540982007bf89"]]
 #: src/controls.6/ImageInfoDialog.qml:461
 msgid "Enter a longitude between -180 and 180."
 msgstr "Inserisci una longitudine compresa tra -180 e 180."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5f949c521fea0c47b66b09aa4c3fde755d4559e881015de473336087514c8cdf",
-# "contextual:914d1544f84a8a383268d1650394c1c6fbe5e17f2e11756506fd2e9231a17966"]]
+# [["4198e1551a08b5448d93b3b04b1666cfdf09e5856fd1744da75f7fd21305bcf6",
+# "contextual:41b1d2d74825f463a1063486a59161c610bef15c30e9510618494d5dac0bb307"]]
 #: src/controls.6/ImageInfoDialog.qml:183
 msgid "Enter an EXIF tag key."
-msgstr "Inserisci una chiave di tag EXIF."
+msgstr "Inserisci una chiave di etichetta EXIF."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["9a87a21de2c1e405c8f1a8a8c995beebdce74a2e5d37686a87827a9eca97ecba",
-# "contextual:d17e1001fc93246368c80d0487b2f9522e9932e364406fe06f7f6a9ab8aab10d"]]
+# [["39e1ecb805eed69060cef44d584b1506a7f86b71f57175d0fbd4e91d08b959ca",
+# "contextual:b9ee7789522d2eb8ffa4155888785f7f0fc3cd01b7a127942449959c437f8eaf"]]
 #: src/controls.6/ImageInfoDialog.qml:202
 msgid "Enter the tag value"
-msgstr "Inserisci il valore del tag."
+msgstr "Inserisci il valore della etichetta"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["cd80f21b01730e0a26dc7c0f9d3fca41376d42b0cbf17544666be8fb4be53bca",
-# "contextual:61435b8dd3fbffd6e8f961eec10a64731b1bb0a2cd8ca7732f95bde40b6ef513"]]
+# "contextual:aa62d51000e3d9e93143359b885d52b7d5e59cb9e936f8c543cd56bd36ce7af1"]]
 #: src/controls.6/ImageInfoDialog.qml:180
 msgid "Exif.Image.Artist"
 msgstr "Exif.Image.Artist"
@@ -466,7 +466,7 @@ msgstr "Exif.Image.Artist"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["24b85bf9b8e51efb1756aa38881988cf451eadd51026f2b240311f438de7b2c6",
-# "contextual:25b6f876b858ccd07c53bb0d99f28d3f720c9ac27b38a25860b23f5a3069a613"]]
+# "contextual:fe6d87d5c1b5f962fad6b8c4c880c6b52112cc7b4d5d7e0e9ad925cb318e9f06"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:36
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:342
 msgid "Exposure"
@@ -478,17 +478,17 @@ msgstr "Informazioni sul file"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a25f0b64e6ce2c67c4e56f4474b783c42cccfbfda6f4bdae11a4edbc14fd6f39",
-# "contextual:d61eae7c2dcce013f99fd77744dfe05333aec219ab68537dbd7d65a5242477de"]]
+# [["808df6b44f5246f3a7fc98e06555102770e2dd06d3aeaf6705191e048bef942c",
+# "contextual:062016a1beb1017229cc8ab3665e01f761648448b63ab4f28f5ebbd00dc4ac83"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:554
 msgctxt "@action:button Mirror an image horizontally"
 msgid "Flip"
-msgstr "Inversione orizzontale"
+msgstr "Inverti orizzontalmente"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["45003b765e54400682558dd3b5007447055535a81e608bc815a359f776c4641f",
-# "contextual:7891c2616a732546c33503d9ed44bf7cc32e54aecd9771dcf0cc622487d4b1a2"]]
+# "contextual:0fe80f17df4b2c29093e37dd7ed65d4a123271134013b53cfbc71603663e6f4a"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:21
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:497
 msgid "Focus"
@@ -502,18 +502,18 @@ msgstr "GPS"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a8ab3d5805c9214bc66b794f599cbccd5a5958dc5a6a322ee81e3a68344c6db7",
-# "contextual:0df9f0a71916a4c473a4f7ab6cd74ac23f552c2869eaee25321f8310a9958476"]]
+# "contextual:c308f3bc8ec2b8c35616336fa55ce7b0ebfea53f859c6a20bf16ed03d04fe033"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:429
 msgid "Gamma"
 msgstr "Gamma"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["00b9a33dc8673af8daa5f18f7aee7d51fd9e793f005122502e7fd79822bb47d4",
-# "contextual:4d0116f81bfbfa8d57cccec43a6a6b9196e9b8bec8df9563021a45394546049a"]]
+# [["35a6ec5971773bd1caf079bffdf036eb3b46fc8622b9f7cbde9ba6b20869261b",
+# "contextual:d3b3a05ae12f1a23dedfa9d75e33a09418f39ff8d72e1df6e38eb0ecdadb09bd"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:548
 msgid "Gaussian Blur"
-msgstr "Soffusca gaussiana"
+msgstr "Sfocatura gaussiana"
 
 #: src/controls.6/ImageInfoDialog.qml:596
 msgid "Geolocation tags"
@@ -522,7 +522,7 @@ msgstr "Etichette di geolocalizzazione"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["b66a29d8f8f0e8dd7f0639d3cb996c49d144d130da8097bc52c0aa3b9429df31",
-# "contextual:aef29927d09eea407e460519033a57d75c6cdde30d0371ae57ff90cd65a39d9d"]]
+# "contextual:a3eb7fbcbe9b65e786548e95f8abe842aaa36418b77148de4b2ce8579af6a123"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:25
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:501
 msgid "Gingham"
@@ -530,36 +530,36 @@ msgstr "Gingham"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["a522cefb7b1b5778e3c8ab338029a8a0bd5d26aeb3edfdd5fddbdb8be26bf978",
-# "contextual:4d37673766cbe6ab17b51ccad97d6068726377e512d288132cc5cf36f3c2ff82"]]
+# [["d90c8226763b5326074f62c32f05bde17f480c5aa18a41b1affbe415ce5262d8",
+# "contextual:b99a407de169e286ccb611ac2a202044d276134456bcd8845d3f17b63cef3070"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:626
 msgid "Grayscale"
-msgstr "Grigioscuro"
+msgstr "Grigio scuro"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["6e517828c3d88ea3e62b2169a626c32e39be2e7cf52e99f7e9d764af6859bbd0",
-# "contextual:3a901d9f810f5bfb181432048f43dd4a5ae24a1221cd129afc71ae434a1d1d2b"]]
+# [["69c5d55a279277084676418a8ac354af11432e548d0a90821b672d827c3453d7",
+# "contextual:5b13b48568a5d6fabb6a23bd1af74b0e92d7bf6a45ac3626bf516d52baf8a4ea"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:38
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:344
 msgid "Highlights"
-msgstr "Highlights"
+msgstr "Sfumature"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a99f72eca80afef24d3983cbe24a4de6a4e988026328a73509019daf3ee64b58",
-# "contextual:ac876a227d1c523309adde2d3b80b0b28572f38c4151dfae91ea0544751e2ed2"]]
+# "contextual:91dbc743b1087fa18d11bd8dd2be61d0f8cf755c58f8f9a054f8043d76c5d9a6"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:216
 msgid "Horizontal"
 msgstr "Orizzontale"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["3cfef3e2fdf42b532d5ae89423aee5c38729ecac3d3be177e9dd925905d81421",
-# "contextual:54e5f361f538037b169589b3109de32cb57ecd86ff0cde7e631057d1a561e159"]]
+# [["4d7056f0e9bef4870b289d7b77634cead0e646a63708a1eb500c6eab11c1328e",
+# "contextual:0b0c7bdf63137f80ffe4b3fb1be00bf3e43ac9ab3bdd541315335e1d10be9ef0"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:428
 msgid "Hue"
-msgstr "Giuoco di tonalità"
+msgstr "Hue"
 
 #: src/code/moduleinfo.cpp:24
 msgid "Image tools components for editing, viewing and navigating."
@@ -570,7 +570,7 @@ msgstr ""
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["cf9e8f8db24f2351753dd8d80e4c4539e4050200a1d1a8938722461398795550",
-# "contextual:4a75855227d7f867c3398e328a448f0fb68001f80926a2131c3ce8f98a1bdbdf"]]
+# "contextual:43fb0b7772c1a18fef50df6e135152a85cc36188a72702b52db58d8ea5cc6fae"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:24
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:500
 msgid "Juno"
@@ -579,7 +579,7 @@ msgstr "Juno"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a2183114203200bfafe83040a3a628a7f994f9cfb202f8284e96b56cba3163d0",
-# "contextual:d6cd0ce0e3601b628207af96ac5c4c283e392212326f92a25a224c1d18dcb408"]]
+# "contextual:70c05ac621f054074eca7c08865fa06c2bed0d5bfb337a47e7accffe5257c621"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:26
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:502
 msgid "Lark"
@@ -591,12 +591,12 @@ msgstr "Latitudine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["07607d609f9a3592484e9a0eace33d5a5530379335466648e41279517f7d5859",
-# "contextual:20653e5433576712302545af209c510b5d3c9e2756d55f6f3699b1c5d107c6bf"]]
+# [["48f971e2c07b3f3e192fe1229821275031616ff735e2189043b041a1517b11a9",
+# "contextual:fbaf16dcdaed1e3ea58708e03ea73f10794f09a182fb86182082113da7e3b5b7"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:265
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:334
 msgid "Lighting"
-msgstr "Lighting"
+msgstr "Luminosità"
 
 #: src/controls.6/ImageInfoDialog.qml:451
 msgid "Longitude"
@@ -605,7 +605,7 @@ msgstr "Longitudine"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["9d77a24d0f4c91a2e968ca607e49dd3b15d5489f66a5bc81fa72803b32443419",
-# "contextual:2e6eff06d56a6522c7d64d6d21bd2f8f0310fff68eecef94e8f2b407512c1174"]]
+# "contextual:87f0d36ff69457527690f8d2322dc110ed8390d5c84b230ffc02861c1b226c3e"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:22
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:498
 msgid "Luna"
@@ -613,25 +613,25 @@ msgstr "Luna"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["02a4f7b6cf3bc0ac1b7dd15c1105fffe1eb130227b4939056f0e243fdc9d31b8",
-# "contextual:49eb0c8ab5019ddd4b2e3430d8bb9b38c038ff004934e21bb010bebcc3129569"]]
+# [["8cb292098bdecf1c1dca7458e2c99cee680f45e774131b453cb0b316028982b3",
+# "contextual:5ec06b7d32453e48d882f60f827212b91aa280316b7df98534361c8939c2e4d2"]]
 #: src/controls.6/ImageInfoDialog.qml:412
 msgid "Make sure the image is writable and supports GPS metadata."
-msgstr "Assicurati che l’immagine sia scrivibile e supporti i metadati GPS."
+msgstr "Assicurarsi che l’immagine sia scrivibile e supporti i metadati GPS."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["6f00156cec078cc0c6c207117b68104f4e0e06cf67a3eebc6398b2c7f5248f45",
-# "contextual:89155d6c6144a3f1810f49ee1f9143a3d896c342b4f84f34e6ca331bde041621"]]
+# [["100625920524526f681f3152e10fc6ea4497489a0bd6c80b905c869f0d726c66",
+# "contextual:db810fe788a498ff0183ab067e423955c48592d0e455171f374cde3b20378506"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:20
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:496
 msgid "Mono"
-msgstr "Mono"
+msgstr "Monocromatico"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["363e04e91a4c97d82e356bdcabe6466ed390def3cb19da54f3942c5405a27be8",
-# "contextual:a37b8988dba291813645ceeae61aa238d271c93489ba060fce6bda74db7e38b6"]]
+# "contextual:a7ef785455a01507838413064ae0077a3e06b6e06d882b45506fc8e82c8c1906"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:19
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:495
 msgid "Noir"
@@ -640,7 +640,7 @@ msgstr "Noir"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d745074221b874c3e22cf430b1a8f963159be58d663e2f36713f063293e35e04",
-# "contextual:2a3e41fb78e1cea49e98be4dd5d83a664ac34a4ed60c827e59c3fc42cc0c9c66"]]
+# "contextual:9bd1791117bc59acfbeec6481c0193c3f4c9bac62f7bd1b0a592f198111128d8"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:55
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:545
 msgid "Noise Reduction"
@@ -649,7 +649,7 @@ msgstr "Riduzione del rumore"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f49970ec3804318ff42c9960cfde125c06109f96a6e7bdb11480bc2245c755c0",
-# "contextual:aaf7eaddf3687ceffe098112710ee653bca93169dc670d1d894b6da51b4a2c03"]]
+# "contextual:b588030cda02d22867cc94d405d991f13379e27de8b019d236e27cb83bf1f01f"]]
 #: src/controls.6/ImageInfoDialog.qml:423
 msgid "North-south coordinate in decimal degrees, from -90 to 90."
 msgstr "Coordinata nord-sud in gradi decimali, da -90 a 90."
@@ -665,7 +665,7 @@ msgstr "Leggi area"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["094774b8b6a4c6039bcc4dcfaf817caa0028b66a8fbca90652c730bd31d149b5",
-# "contextual:7721ed3949adae1b7361ca6f59c5badc7a461432df5bf9053ab6040e813779b9"]]
+# "contextual:23ed0f00be2a49d27d10618c798fff78f6868c500f25214cb9721424c4ba3891"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:343
 msgid "Recover detail and light"
 msgstr "Ripristina i dettagli e la luminosità dell’immagine"
@@ -673,23 +673,23 @@ msgstr "Ripristina i dettagli e la luminosità dell’immagine"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3cf8d44f2b9325a4c87bcca4a059719d16ee7f1414933d332be307033c32f6b7",
-# "contextual:d997075d77542c37876f91983e5ccf91b88b32bce6981f6178f0f6326850450b"]]
+# "contextual:3bd4276a394b2a072e956f4afe978a0747ff163d541c2db8d4b220e71abf3256"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:545
 msgid "Reduce image noise"
 msgstr "Riduci il rumore nell’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d01043e7bf50e3340028c3eea662fc29fbcbb7ab0936683d3a7cd2ec56fff921",
-# "contextual:56fd5edd8efff844aedf211456274a62b5ccf190f3d9c2571804eb6ef59db764"]]
+# [["9fb45ebd4317283d57079de1306e4db1e93faac75f99144eda36fb85e292e088",
+# "contextual:3fde70092e0ee6797dc4dd66836f5eab6e5c58848e521a381c5ceaa7860f7fa8"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:536
 msgid "Refine image definition and edges."
-msgstr "Perfeziona la definizione e i bordi dell’immagine"
+msgstr "Perfezionare la definizione e i bordi dell’immagine."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["2ad9150aa02cfc6c55d93380b601153c72c08aae227a446895622e362de8fb48",
-# "contextual:69030965a2d8e6831709d629fdeb9814e8bf8604bd1da8bf43c6cb264fadf1ca"]]
+# "contextual:b47e8ee932f9592b3ec455ad4a1d0a12607b94db72478e2f4442d5772106d84f"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:267
 msgid "Refinement"
 msgstr "Raffinamento"
@@ -709,17 +709,17 @@ msgstr "Rimuovi le informazioni GPS"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["513e884d186734e0cc379e4fcdddf4ba9f29726e534964cab2fc2936bf60a9ec",
-# "contextual:bdc083e400877e1f6e0da00d83ff0cc818bc164f5ac9e1e1c33e8653674a88c3"]]
+# [["8c6e4e11651004d94f5c7e8ba0a55065e50522994c893fea2f37079a2e130ad6",
+# "contextual:13df741b632d494d4edda701d1665ff7269ef6ef64230cda7982f5cc383e90c1"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:563
 msgctxt ":button Rotate an image 90°"
 msgid "Rotate 90°"
-msgstr "Ruotare di 90°"
+msgstr "Ruota di 90°"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["195a8659e662194cb4b02c085ca7a954e2d418bc1fa0fb03241c65c1ef5559f2",
-# "contextual:5adb78edafe7ecdb6fae66f94eda3e5d79d57ede2893f44bddfce777c0465ed9"]]
+# "contextual:8a3eb9f8671eb47934a83c5efb14e5dfd35b3e39f82cce8a94341b1861e3e46f"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:166
 msgid "Rotate the image to level it"
 msgstr "Ruota l’immagine per allinearla"
@@ -727,7 +727,7 @@ msgstr "Ruota l’immagine per allinearla"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["43362651e7ad674ca0b951f7175172ce2e52642a923be8a836d539ed2fa22e62",
-# "contextual:255b901b5b389d92db39d9483e727c8759179c4efd60961be38a67c5db75ce76"]]
+# "contextual:7b0f4ff49022328846961437a668953de53fe60403f1a405ba714a884679893a"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:46
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:424
 msgid "Saturation"
@@ -742,18 +742,18 @@ msgstr "Salva"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["55b0f70b6858e081198ab06b93989a6e0b0f6c324c710a441ea202f60dcf3179",
-# "contextual:c2ccb84355c5a680bcbd9ff0829bbeb70bd6ee766d3d3c58e52924805201fb06"]]
+# "contextual:2c8e719f072c71fcf9bb292c2a00fc296ad2fdc78805e9ebdebd41ecc3bef784"]]
 #: src/code/modules/editor/src/controls/ImageEditor.qml:205
 msgid "Save Changes"
 msgstr "Salva modifiche"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5301645f3434b215c912b501ca126399d61ca03bd2b9071d0575b02bd767a2c1",
-# "contextual:87ecbfa5a6f89a9f05b32f6e29f883768e650dd1ffd5b9d4db80b5d253c75a89"]]
+# [["8ff9a7086a5d21f3eead9a4e324b1b5526161875cd2d7db3c836fc6e8f94e09a",
+# "contextual:6a032144714dba4c126a3f81e31f12e3433e7f961e907c1364e2d4f8f7f7c5a2"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:493
 msgid "Select a color preset"
-msgstr "Scegli un preset di colore predefinito"
+msgstr "Scegli un preset di colore"
 
 #: src/controls.6/ImageInfoDialog.qml:613
 msgid "Set GPS info"
@@ -761,24 +761,24 @@ msgstr "Imposta le informazioni GPS"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["6d9e6dbc297e1dac5e7d22af467932ffd4370643332c4213bc64a2167c5381d4",
-# "contextual:5b5d91ba6b8d871bd0c2465c9483fa32f67e6970c89b0794d07190d25a34cfc5"]]
+# [["fc7a90c5043bfa24237a17555795af7830e54868b262e1f90d9e19e5f424c1eb",
+# "contextual:c8918b4b53e62e6458bf69aa0405107a844574000c4a23d956487ce38e98e7ba"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:547
 msgid "Set the black and white threshold"
-msgstr "Imposta il limite tra il bianco e il nero"
+msgstr "Impostare il limite tra il bianco e il nero"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d485ad3a2189cbc43a75ec04e4709844966b5af49ddf0f5842ee892b3dc1379b",
-# "contextual:78d955ddd1a26e813bc504d491c8e63079fb58cec1e3b7d800f9750379595dd2"]]
+# [["abfd4db5bd286ac5dbc1640c3b7c3e0e3e1a5a3673e59aa0aea9b3819d519e7f",
+# "contextual:d0656f2992a8cd36c0f43512a79e917c23aa9aaa3187b3a5de01a1ce36e6795a"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:348
 msgid "Set the darkest image values"
-msgstr "Imposta i valori più scuri dell’immagine"
+msgstr "Impostare i valori più scuri dell’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["649d926d26f88624af0201fc36198753c2cc21d9601bf3e57e58dfcd6ed6809e",
-# "contextual:473f408a43627c7da6bdec9324031681a5dd1e954d892142edc8054b9ded6958"]]
+# "contextual:10ad88b2d7747b5b79599a512a6040aa7d1038a5807e6f977f4cd4ba6002d45e"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:39
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:345
 msgid "Shadows"
@@ -786,33 +786,33 @@ msgstr "Ombre"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["b9fed7b01ce63d489bd8e733e4f4353571fcac92ba62c9465abfd7f928281e2b",
-# "contextual:260ecb9452578fccf2334e5e93ed89c965ad5fbcd27d8c849b62e04f0fdd6334"]]
+# [["a6799bfc3a3b1576d203500425abea657bae6bba3c9d4fa87ecfa0eca6e96759",
+# "contextual:393d090466f1eda4e7fbd3b55f9bd05a65811d18b0bec8912e6c7a05ff5b7a3e"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:53
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:543
 msgid "Sharpness"
-msgstr "Acuità"
+msgstr "Sfumatura"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f11fa63c3cb9031504bd3485c80d6355ee34c8053283e88dce55853e865d6cb3",
-# "contextual:54e5f361f538037b169589b3109de32cb57ecd86ff0cde7e631057d1a561e159"]]
+# [["3e32cac58e3a86b4e199906cd4129494bda85124183d49f8080b961bc0595953",
+# "contextual:0b0c7bdf63137f80ffe4b3fb1be00bf3e43ac9ab3bdd541315335e1d10be9ef0"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:428
 msgid "Shift the color hue"
-msgstr "Modifica l’ tonalità del colore"
+msgstr "Spostare l’ tonalità del colore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["8bc7bfc4b30f0f756c6efd8bdc20071de8992d7326fae7366caf361d25a41a08",
-# "contextual:4d0116f81bfbfa8d57cccec43a6a6b9196e9b8bec8df9563021a45394546049a"]]
+# [["5d615f3d916d7fca3b8c6e3298e708a501337fd2010d59dbd458dc0b1edd76d8",
+# "contextual:d3b3a05ae12f1a23dedfa9d75e33a09418f39ff8d72e1df6e38eb0ecdadb09bd"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:548
 msgid "Soften the image"
-msgstr "Morbidire l’immagine"
+msgstr "Ammorbidire l’immagine"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["d1669b86c4648164d0a0d508830dc40d16a23a975552f903d3b57ab2a4bf0590",
-# "contextual:679ff93a52e5f3cbab408cc60d54d357b412cc971ee52bc1c1f442577d434497"]]
+# "contextual:ceb3a2e656b88a7f7193b363f98394fb8ac25d083c6529934a78b9dbe459e618"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:165
 msgid "Straighten"
 msgstr "Appiattire"
@@ -827,16 +827,16 @@ msgstr "Valore etichetta"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["d384c956b39571d31716a597d42ce97fba34e557d065eb61e20853e63911ec97",
-# "contextual:f98c0166acaad0ddf22352eba82ae185ab3b86a473bb73ec2601473518b91115"]]
+# [["a3749fe3d8f01a2f59328086e1bf2b2d3fbd9710b7b6a6c8da89e3ffbad1b817",
+# "contextual:2a631ac26c5d2a9259ceae046828fca532b7d4d3f524c600e1257012e91c5a63"]]
 #: src/controls.6/ImageInfoDialog.qml:326
 msgid "Text stored in the image's Exif metadata."
-msgstr "Testo memorizzato nei metadati EXIF dell’immagine."
+msgstr "Testo memorizzato nei metadati Exif dell’immagine."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["0da627ada476c179bb6421d267cb6de8c9f770a2274b5d673d898e33cea29247",
-# "contextual:5b5d91ba6b8d871bd0c2465c9483fa32f67e6970c89b0794d07190d25a34cfc5"]]
+# "contextual:c8918b4b53e62e6458bf69aa0405107a844574000c4a23d956487ce38e98e7ba"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:547
 msgid "Threshold"
 msgstr "Threshold"
@@ -844,7 +844,7 @@ msgstr "Threshold"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3982dcccc8c8299bfcb2500367ba75244eaec644e3ff03753af7f07192740599",
-# "contextual:663bf8617607be7bdb130a45cf69f1452377f201b707ca987931b3b2e6e468ef"]]
+# "contextual:f16cc09b9e86ba61fe1049f98cc51942161e497946e0d47b3751dd5a0c2629d3"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:49
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:427
 msgid "Tint"
@@ -858,7 +858,7 @@ msgstr "Trasforma"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["a66b6c078db27b114adbc579902d58b3bb8a8c471f33c69071f9a4bb197f1393",
-# "contextual:805154c7b29c6ed42a4d286703d38116f68e0bb9e5d19e2c49314d32f82ede45"]]
+# "contextual:5393cd217fa0cdc07d5fea5a2cc56d195c77c7328567a12518fb93026fe3bf05"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:23
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:499
 msgid "Valencia"
@@ -867,7 +867,7 @@ msgstr "Valencia"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["98939348835405e5b8b059e17d3001fbc1966014e77ff23182c934ae49b1c750",
-# "contextual:85cba6027b39bb54cc83d4d4f606d7c9fb596d3c4b7b299940cba4c3f54d0dd7"]]
+# "contextual:8c5765f4549bd16b3d927c0b65905fe1ccd24c58c68dfcbb0e2ac67e48071b7c"]]
 #: src/controls.6/ImageInfoDialog.qml:195
 msgid "Value to store in the image for this tag."
 msgstr "Valore da memorizzare nell’immagine per questo tag."
@@ -875,7 +875,7 @@ msgstr "Valore da memorizzare nell’immagine per questo tag."
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["3327720920499812a860aa445e9252cc9343fd57ef087d5147fb4b42ada02892",
-# "contextual:95c4befe2d494688521a0c2009f23c5e3ca0a5e4868fa825a22ffbaf25b3011b"]]
+# "contextual:f40ca4e4d22ba4ef35cccd23b09ff39074ac8f266f482ce9fba245d38cbcf99d"]]
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:267
 msgid "Vertical"
 msgstr "Verticale"
@@ -883,7 +883,7 @@ msgstr "Verticale"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["35cefdb29db7e4541c0573876bee16939cba98791618e1fa1e85ac25fc5a42f2",
-# "contextual:2052a198267c727ae19844f3992152495b30410bd3aebfa0bf3bd99c483e766e"]]
+# "contextual:a4dd95575db3f05d87a62726aa018d6a5b69960e6109999dcf0beb98a6bf413b"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:47
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:425
 msgid "Vibrance"
@@ -892,7 +892,7 @@ msgstr "Vibranza"
 # Machine translated by TolkTolk.
 # TolkTolk records:
 # [["f841c2080740a34465683eeae705a6eeae76a16e8ab0dfad9874aa51b477c84f",
-# "contextual:a5b5c11e0389cf6dc46d9035dedff5226e9ccc1ba913cb32ac72e93b98764efc"]]
+# "contextual:bf0541c8e67059d0e373a6d0797ff56657580bdcd7e2ccfe95c81b5abf5165dd"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:56
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:546
 msgid "Vignette"
@@ -900,28 +900,28 @@ msgstr "Vignette"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["f9bab88715f81e59fb9b8cbe3524f9bcdb712c0611f0b8983d9211457f0ae2ba",
-# "contextual:b54a09d3aabbff1aa047853183d89b51a05d57830d7a236ee0b41fa5512f9674"]]
+# [["8a6de1d865615afd39b59a0cfa70e3a520390fbee629c4a79a986bf824ff76f2",
+# "contextual:1a207fb0267f7a6ae83e9945307f965448b2b49c7ebd7256ff994c4b57a7cf2b"]]
 #: src/code/modules/editor/src/controls/private/ColourBar.qml:48
 #: src/code/modules/editor/src/controls/private/TransformationBar.qml:426
 msgid "Warmth"
-msgstr "Warmth"
+msgstr "Calore"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["cb71f1668707bd29a90916d35707983db787d4a3cdb10c188a783dfca8e76706",
-# "contextual:e2e9d4935eb33e2744f0cb7321ee10c5aef523085f8cad738995d1b34cc0f4ff"]]
+# [["2eb40533c5330ca186065e015870fc25b53b0c5ef99bec7baf069a5d2e801d1c",
+# "contextual:803c3a74d34d44adf5097dfb59a16526723bbfe1bb18825984f27cba0cbec3ba"]]
 #: src/controls.6/ImageInfoDialog.qml:462
 msgid "e.g. -0.1278"
-msgstr "Ad esempio: -0.1278"
+msgstr "e.g. -0.1278"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["5cdfc72c2f8acf862eed45117ad0dcdb072b3a903750683ffb85df7eac6e1263",
-# "contextual:deadf12421a36abadce9978b0fdcc77bf2182125c2b78ca2150c18f55b1df3b1"]]
+# [["1b19145cdfbe661b653d890bf3839a1a8e129de627c866d2ae5e17440d20e446",
+# "contextual:d189eb4806d4cf879aa5de6303ad0ae5d348ebcf71016bb4f04ad343d4de4255"]]
 #: src/controls.6/ImageInfoDialog.qml:433
 msgid "e.g. 51.5074"
-msgstr "Ad esempio: 51.5074"
+msgstr "e.g. 51.5074"
 
 #, kde-format
 #~ msgid "Layer"
