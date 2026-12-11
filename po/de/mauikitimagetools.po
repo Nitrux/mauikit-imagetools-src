@@ -600,12 +600,11 @@ msgstr "Hue"
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
-# [["9fc58917e607993a63195e6d60ac5b3e037a3607e394ba43efdac98e9cc81809",
+# [["c3a9807a0b2ff5f79f0fc7965c5e61cdead356fb16a74802226dd9a9b26239a4",
 # "contextual:61bd151c4bcaa004de5774b865ca3c09dd08ff7380ddbdd8fabb3737ca7dba74"]]
 #: src/code/moduleinfo.cpp:24
-#, fuzzy
 msgid "Image tools components for editing, viewing and navigating."
-msgstr "Image tools components for editing, viewing and navigating."
+msgstr "Komponenten für Bildbearbeitung, Anzeige und Navigation."
 
 # Machine translated by TolkTolk.
 # TolkTolk records:
