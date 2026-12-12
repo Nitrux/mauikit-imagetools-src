@@ -245,8 +245,15 @@ static tesseract::PageSegMode mapPageSegValue(OCS::PageSegMode value)
 
 void OCS::getTextAsync()
 {
+    const auto revision = ++m_requestRevision;
     m_ready = false;
     Q_EMIT readyChanged();
+    if (m_requestRunning)
+    {
+        m_requestPending = true;
+        return;
+    }
+    m_requestPending = false;
     const auto fileUrl = QUrl::fromUserInput(m_filePath);
     if(!fileUrl.isLocalFile())
     {
@@ -384,29 +391,32 @@ void OCS::getTextAsync()
         Q_EMIT readyChanged();
     }else
     {
-        auto watcher = new QFutureWatcher<Res>;
-        connect(watcher, &QFutureWatcher<Res>::finished, [this, watcher, url = m_filePath]()
+        m_requestRunning = true;
+        auto watcher = new QFutureWatcher<Res>(this);
+        connect(watcher, &QFutureWatcher<Res>::finished, this, [this, watcher, revision, url = m_filePath]()
                 {
-
-                    Res res;
-                    res = watcher->result();
-
-                    if(!this->m_tesseract)
+                    const Res res = watcher->result();
+                    watcher->deleteLater();
+                    m_requestRunning = false;
+                    if (m_requestPending)
                     {
-                    }else
-                    {
-                        m_wordBoxes = res[Word];
-                        m_lineBoxes = res[Line];
-                        m_paragraphBoxes = res[Paragraph];
-                        Q_EMIT wordBoxesChanged();
-                        Q_EMIT lineBoxesChanged();
-                        Q_EMIT paragraphBoxesChanged();
-                        m_ready = true;
-                        Q_EMIT readyChanged();
+                        getTextAsync();
+                        return;
                     }
 
+                    if (revision != m_requestRevision || url != m_filePath)
+                        return;
+
+                    m_wordBoxes = res[Word];
+                    m_lineBoxes = res[Line];
+                    m_paragraphBoxes = res[Paragraph];
+                    Q_EMIT wordBoxesChanged();
+                    Q_EMIT lineBoxesChanged();
+                    Q_EMIT paragraphBoxesChanged();
+                    m_ready = true;
+                    Q_EMIT readyChanged();
+
                     OCRCache.insert(url, res);
-                    watcher->deleteLater();
                 });
 
         QFuture<Res> future = QtConcurrent::run(func, fileUrl, levels);
@@ -481,6 +491,7 @@ void OCS::setFilePath(QString filePath)
     if (m_filePath == filePath)
         return;
 
+    ++m_requestRevision;
     m_filePath = filePath;
     Q_EMIT filePathChanged(m_filePath);
 }

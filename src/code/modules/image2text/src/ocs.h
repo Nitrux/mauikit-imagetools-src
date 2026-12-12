@@ -134,6 +134,9 @@ private:
     OCRLanguageModel *m_languages;
 
     QString m_filePath;
+    quint64 m_requestRevision = 0;
+    bool m_requestRunning = false;
+    bool m_requestPending = false;
     QRect m_area;
     bool m_autoRead = false;
     bool m_ready = false;
