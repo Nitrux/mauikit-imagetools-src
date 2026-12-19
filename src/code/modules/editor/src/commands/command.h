@@ -9,6 +9,7 @@
 #include "qimage.h"
 #include <QObject>
 #include <QMap>
+#include <QHash>
 #include <QVariant>
 
 class QImage;
@@ -30,6 +31,8 @@ public:
      * Revert a change to the document.
      */
     virtual QImage undo(QImage image = {}) = 0;
+    virtual QImage sourceImage() const = 0;
+    void collectImageStorage(QHash<quintptr, qint64> &storage) const;
 
     void addProperty(const QString &key, const QVariant &value );
     bool hasProperty(const QString &key);

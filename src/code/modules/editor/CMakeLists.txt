@@ -7,7 +7,13 @@ set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
 set(AUTOMOC_MOC_OPTIONS -Muri=org.mauikit.imagetools.editor)
 
-find_package(Qt${QT_MAJOR_VERSION} ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Quick Qml Gui)
+find_package(Qt${QT_MAJOR_VERSION} ${REQUIRED_QT_VERSION} REQUIRED COMPONENTS Core Concurrent Quick Qml Gui)
 add_subdirectory(src)
+
+option(MAUIKIT_IMAGETOOLS_EDITOR_BUILD_TESTS "Build image document regression tests" OFF)
+if(MAUIKIT_IMAGETOOLS_EDITOR_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

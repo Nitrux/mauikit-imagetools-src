@@ -27,6 +27,8 @@ public:
 
     QImage undo(QImage image) override;
 
+    QImage sourceImage() const override { return m_image; }
+
 private:
     QTransform m_tranform;
     QImage m_image;

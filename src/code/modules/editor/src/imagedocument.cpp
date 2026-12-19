@@ -13,20 +13,32 @@
 #include "commands/transformcommand.h"
 #include <QDebug>
 #include <QImageReader>
+#include <QFutureWatcher>
+#include <QtConcurrent>
 #include <QtMath>
+#include <utility>
 
 ImageDocument::ImageDocument(QObject *parent)
     : QObject(parent)
 {
     QImageReader::setAllocationLimit(2000);
+    connect(this, &ImageDocument::imageChanged, this, &ImageDocument::retainedImageBytesChanged);
+    connect(this, &ImageDocument::changesAppliedChanged, this, &ImageDocument::retainedImageBytesChanged);
+    connect(this, &ImageDocument::canUndoChanged, this, &ImageDocument::retainedImageBytesChanged);
+    connect(this, &ImageDocument::canRedoChanged, this, &ImageDocument::retainedImageBytesChanged);
 
     m_changesApplied = true;
     m_changesSaved = true;
 
     connect(this, &ImageDocument::pathChanged, this, [this](const QUrl &url) {
+        m_publishCommand = {};
+        m_pendingEdits.clear();
         clearUndoStack();
         clearRedoStack();
-        m_image = QImage(url.isLocalFile() ? url.toLocalFile() : url.toString());
+        Q_UNUSED(url)
+        if (m_imageLoadCancel)
+            m_imageLoadCancel->store(true);
+        m_image = {};
         m_originalImage = m_image;
         m_transformBaseImage = m_image;
         m_edited = false;
@@ -39,7 +51,190 @@ ImageDocument::ImageDocument(QObject *parent)
         Q_EMIT changesSavedChanged();
 
         resetValues();
+        m_imageLoadPending = true;
+        startPendingImageLoad();
     });
+}
+
+ImageDocument::~ImageDocument()
+{
+    if (m_imageLoadCancel)
+        m_imageLoadCancel->store(true);
+    qDeleteAll(m_undos);
+    qDeleteAll(m_redos);
+}
+
+void ImageDocument::startPendingImageLoad()
+{
+    if (m_imageLoadRunning || !m_imageLoadPending)
+        return;
+    m_imageLoadPending = false;
+    m_imageLoadRunning = true;
+    const auto path = m_path;
+    const auto cancelled = std::make_shared<std::atomic_bool>(false);
+    m_imageLoadCancel = cancelled;
+    auto *watcher = new QFutureWatcher<QImage>(this);
+    m_imageLoadWatcher = watcher;
+    watcher->setProperty("sourcePath", path);
+    connect(watcher, &QFutureWatcher<QImage>::finished, this, [this, watcher]() { finishImageLoad(watcher); });
+    watcher->setFuture(QtConcurrent::run([path, cancelled]() {
+        if (cancelled->load())
+            return QImage{};
+        return QImage(path.isLocalFile() ? path.toLocalFile() : path.toString());
+    }));
+}
+
+void ImageDocument::finishImageLoad(QFutureWatcher<QImage> *watcher)
+{
+    if (watcher != m_imageLoadWatcher)
+        return;
+    const auto image = watcher->result();
+    const auto path = watcher->property("sourcePath").toUrl();
+    m_imageLoadWatcher = nullptr;
+    watcher->setFuture(QFuture<QImage>());
+    watcher->deleteLater();
+    m_imageLoadRunning = false;
+    if (!m_imageLoadCancel->load() && path == m_path)
+    {
+        m_image = image;
+        m_originalImage = image;
+        m_transformBaseImage = image;
+        Q_EMIT imageChanged();
+    }
+    startPendingImageLoad();
+    startNextEdit();
+}
+
+bool ImageDocument::hasPendingEdits() const
+{
+    return bool(m_publishCommand) || !m_pendingEdits.isEmpty() || m_publishingCommand;
+}
+
+void ImageDocument::notifyPendingEdits()
+{
+    Q_EMIT editedChanged();
+    Q_EMIT changesAppliedChanged();
+    Q_EMIT changesSavedChanged();
+    Q_EMIT canUndoChanged();
+    Q_EMIT canRedoChanged();
+}
+
+bool ImageDocument::queueEdit(const QString &key, std::function<void()> operation)
+{
+    if (m_dispatchingEdit)
+    {
+        m_dispatchingEdit = false;
+        return false;
+    }
+    if (!m_commandWatcher && !m_imageLoadRunning && !m_imageLoadPending
+        && m_pendingEdits.isEmpty() && !m_publishingCommand)
+        return false;
+    // Intermediate slider values that have not been displayed need one pending update.
+    if (!key.isEmpty() && !m_pendingEdits.isEmpty() && m_pendingEdits.last().first == key)
+        m_pendingEdits.last().second = std::move(operation);
+    else
+        m_pendingEdits.append(qMakePair(key, std::move(operation)));
+    notifyPendingEdits();
+    return true;
+}
+
+void ImageDocument::startNextEdit()
+{
+    bool dispatched = false;
+    while (!m_commandWatcher && !m_imageLoadRunning && !m_imageLoadPending && !m_pendingEdits.isEmpty())
+    {
+        auto operation = m_pendingEdits.takeFirst().second;
+        m_dispatchingEdit = true;
+        dispatched = true;
+        operation();
+        m_dispatchingEdit = false;
+    }
+    if (dispatched && !m_commandWatcher)
+        notifyPendingEdits();
+}
+
+void ImageDocument::runCommand(Command *command, QImage source,
+                               std::function<bool(Command *, const QImage &)> publish,
+                               bool premultiplied, bool identity)
+{
+    auto owner = std::make_shared<std::unique_ptr<Command>>(command);
+    m_publishCommand = [owner, publish = std::move(publish)](const QImage &image) {
+        if (publish(owner->get(), image))
+            owner->release();
+    };
+    auto *watcher = new QFutureWatcher<QImage>(this);
+    m_commandWatcher = watcher;
+    connect(watcher, &QFutureWatcher<QImage>::finished, this, [this, watcher]() { finishCommand(watcher); });
+    watcher->setFuture(QtConcurrent::run([owner, source = std::move(source), premultiplied, identity]() mutable {
+        if (premultiplied)
+            source = source.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        return identity ? source : (*owner)->redo(source);
+    }));
+    notifyPendingEdits();
+}
+
+void ImageDocument::finishCommand(QFutureWatcher<QImage> *watcher)
+{
+    if (watcher != m_commandWatcher)
+        return;
+    const auto image = watcher->result();
+    m_commandWatcher = nullptr;
+    watcher->setFuture(QFuture<QImage>());
+    watcher->deleteLater();
+    auto publish = std::exchange(m_publishCommand, {});
+    m_publishingCommand = true;
+    if (publish)
+        publish(image);
+    m_publishingCommand = false;
+    notifyPendingEdits();
+    startNextEdit();
+}
+
+void ImageDocument::finishPendingEdits()
+{
+    // Preserve the synchronous save/undo contract: these operations consume the
+    // most recent requested image, including any pending background transform.
+    for (;;)
+    {
+        if (m_imageLoadWatcher)
+        {
+            auto *watcher = m_imageLoadWatcher;
+            watcher->future().waitForFinished();
+            finishImageLoad(watcher);
+        }
+        else if (m_commandWatcher)
+        {
+            auto *watcher = m_commandWatcher;
+            watcher->future().waitForFinished();
+            finishCommand(watcher);
+        }
+        else if (!m_pendingEdits.isEmpty())
+            startNextEdit();
+        else
+            break;
+    }
+}
+
+qint64 ImageDocument::retainedImageBytes() const
+{
+    QHash<quintptr, qint64> storage;
+    const auto add = [&storage](const QImage &image) {
+        if (!image.isNull())
+            storage.insert(quintptr(image.constBits()), image.sizeInBytes());
+    };
+    add(m_image);
+    add(m_originalImage);
+    add(m_transformBaseImage);
+    for (const auto &image : m_redoImages)
+        add(image);
+    for (const auto *command : m_undos)
+        command->collectImageStorage(storage);
+    for (const auto *command : m_redos)
+        command->collectImageStorage(storage);
+    qint64 total = 0;
+    for (const auto bytes : storage)
+        total += bytes;
+    return total;
 }
 
 void ImageDocument::clearUndoStack()
@@ -81,12 +276,15 @@ void ImageDocument::applyTrackedAdjustment(int &member, int value, const QString
     tagAdjustmentState(command, key, oldValue, value);
     command->addProperty(QStringLiteral("adjustmentBaseImage"), m_originalImage);
 
-    m_image = command->redo(m_originalImage);
-    command->addProperty(QStringLiteral("adjustmentResultImage"), m_image);
-    pushCommand(command);
-    setEdited(true);
-    emitChanged();
-    Q_EMIT imageChanged();
+    runCommand(command, m_originalImage, [this, emitChanged](Command *command, const QImage &image) {
+        m_image = image;
+        command->addProperty(QStringLiteral("adjustmentResultImage"), m_image);
+        pushCommand(command);
+        setEdited(true);
+        emitChanged();
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::tagAdjustmentState(Command *command, const QString &key, int oldValue, int newValue)
@@ -198,6 +396,9 @@ void ImageDocument::restoreTransformValue(int mode, int value)
 
 void ImageDocument::cancel()
 {
+    m_publishCommand = {};
+    m_pendingEdits.clear();
+    notifyPendingEdits();
     while (!m_undos.empty()) {
         const auto command = m_undos.pop();
         if(m_undos.isEmpty())
@@ -220,11 +421,12 @@ QImage ImageDocument::image() const
 
 bool ImageDocument::edited() const
 {
-    return m_edited;
+    return m_edited || hasPendingEdits();
 }
 
 void ImageDocument::undo()
 {
+    finishPendingEdits();
     if(m_undos.empty())
     {
         return;
@@ -246,6 +448,7 @@ void ImageDocument::undo()
 
 void ImageDocument::redo()
 {
+    finishPendingEdits();
     if (m_redos.empty())
     {
         return;
@@ -272,29 +475,44 @@ void ImageDocument::redo()
 
 void ImageDocument::resize(int width, int height)
 {
+    if (queueEdit(QString(), [this, width, height]() { resize(width, height); }))
+        return;
+
     const auto command = new ResizeCommand(QSize(width, height));
-    m_image = command->redo(m_image);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_image, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::crop(int x, int y, int width, int height)
 {
+    if (queueEdit(QString(), [this, x, y, width, height]() { crop(x, y, width, height); }))
+        return;
+
     const QRect area = QRect(x, y, width, height).intersected(m_image.rect());
     if (area.isEmpty() || area == m_image.rect()) {
         return;
     }
 
     const auto command = new CropCommand(area);
-    m_image = command->redo(m_image);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_image, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::transform(int mode, int angle)
 {
+    if (queueEdit(QStringLiteral("transform-%1").arg(mode), [this, mode, angle]() { transform(mode, angle); }))
+        return;
+
     const int requestedAngle = angle;
     const char *modeName = "Unknown";
     int *transformValue = nullptr;
@@ -366,61 +584,59 @@ void ImageDocument::transform(int mode, int angle)
         return;
     }
 
-    const QImage transformSource = m_transformBaseImage.convertToFormat(QImage::Format_ARGB32_Premultiplied);
-    if (transformSource.isNull()) {
-        qWarning() << "[ImageDocument::transform] failed to convert transform base to ARGB32 premultiplied";
-        *transformValue = oldValue;
-        return;
-    }
-
     const auto command = new TransformCommand(m_image, [transform](QImage &ref) {
         return ref.transformed(transform, Qt::SmoothTransformation);
     });
-
-    const QImage transformedImage = targetStraighten == 0
-        && targetHorizontal == 0
-        && targetVertical == 0
-        ? transformSource
-        : command->redo(transformSource);
-
-    qDebug() << "[ImageDocument::transform] result=" << transformedImage.size()
-             << "isNull=" << transformedImage.isNull();
-    if (transformedImage.isNull()) {
-        qWarning() << "[ImageDocument::transform] transform returned a null image";
-        delete command;
-        *transformValue = oldValue;
-        return;
-    }
-
-    command->addProperty(QStringLiteral("transformMode"), mode);
-    command->addProperty(QStringLiteral("transformOldValue"), oldValue);
-    command->addProperty(QStringLiteral("transformNewValue"), angle);
-    m_image = transformedImage;
-    restoreTransformValue(mode, angle);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    const bool identity = targetStraighten == 0 && targetHorizontal == 0 && targetVertical == 0;
+    runCommand(command, m_transformBaseImage, [this, mode, oldValue, angle](Command *command, const QImage &image) {
+        if (image.isNull())
+        {
+            qWarning() << "[ImageDocument::transform] transform returned a null image";
+            return false;
+        }
+        command->addProperty(QStringLiteral("transformMode"), mode);
+        command->addProperty(QStringLiteral("transformOldValue"), oldValue);
+        command->addProperty(QStringLiteral("transformNewValue"), angle);
+        m_image = image;
+        restoreTransformValue(mode, angle);
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    }, true, identity);
 }
 
 void ImageDocument::mirror(bool horizontal, bool vertical)
 {
-    const auto command = new MirrorCommand(horizontal, vertical);
-    m_image = command->redo(m_image);
+    if (queueEdit(QString(), [this, horizontal, vertical]() { mirror(horizontal, vertical); }))
+        return;
 
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    const auto command = new MirrorCommand(horizontal, vertical);
+    runCommand(command, m_image, [this](Command *command, const QImage &image) {
+        m_image = image;
+
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::rotate(int angle)
 {
+    if (queueEdit(QString(), [this, angle]() { rotate(angle); }))
+        return;
+
     QTransform transform;
     transform.rotate(angle);
     const auto command = new RotateCommand(transform);
-    m_image = command->redo(m_image);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_image, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::setEdited(bool value)
@@ -472,6 +688,9 @@ bool ImageDocument::saveAs(const QUrl &location)
 
 void ImageDocument::adjustExposure(int value)
 {
+    if (queueEdit(QStringLiteral("adjustExposure"), [this, value]() { adjustExposure(value); }))
+        return;
+
     applyTrackedAdjustment(m_exposure, value, QStringLiteral("exposure"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustExposure(ref, val);
     }, [this]() {
@@ -481,6 +700,9 @@ void ImageDocument::adjustExposure(int value)
 
 void ImageDocument::adjustBrilliance(int value)
 {
+    if (queueEdit(QStringLiteral("adjustBrilliance"), [this, value]() { adjustBrilliance(value); }))
+        return;
+
     applyTrackedAdjustment(m_brilliance, value, QStringLiteral("brilliance"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustBrilliance(ref, val);
     }, [this]() {
@@ -490,6 +712,9 @@ void ImageDocument::adjustBrilliance(int value)
 
 void ImageDocument::adjustHighlights(int value)
 {
+    if (queueEdit(QStringLiteral("adjustHighlights"), [this, value]() { adjustHighlights(value); }))
+        return;
+
     applyTrackedAdjustment(m_highlights, value, QStringLiteral("highlights"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustHighlights(ref, val);
     }, [this]() {
@@ -499,6 +724,9 @@ void ImageDocument::adjustHighlights(int value)
 
 void ImageDocument::adjustShadows(int value)
 {
+    if (queueEdit(QStringLiteral("adjustShadows"), [this, value]() { adjustShadows(value); }))
+        return;
+
     applyTrackedAdjustment(m_shadows, value, QStringLiteral("shadows"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustShadows(ref, val);
     }, [this]() {
@@ -508,6 +736,9 @@ void ImageDocument::adjustShadows(int value)
 
 void ImageDocument::adjustBrightness(int value)
 {
+    if (queueEdit(QStringLiteral("adjustBrightness"), [this, value]() { adjustBrightness(value); }))
+        return;
+
     applyTrackedAdjustment(m_brightness, value, QStringLiteral("brightness"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustBrightness(ref, val);
     }, [this]() {
@@ -517,6 +748,9 @@ void ImageDocument::adjustBrightness(int value)
 
 void ImageDocument::adjustContrast(int value)
 {
+    if (queueEdit(QStringLiteral("adjustContrast"), [this, value]() { adjustContrast(value); }))
+        return;
+
     applyTrackedAdjustment(m_contrast, value, QStringLiteral("contrast"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustContrast(ref, val);
     }, [this]() {
@@ -526,6 +760,9 @@ void ImageDocument::adjustContrast(int value)
 
 void ImageDocument::adjustBlackPoint(int value)
 {
+    if (queueEdit(QStringLiteral("adjustBlackPoint"), [this, value]() { adjustBlackPoint(value); }))
+        return;
+
     applyTrackedAdjustment(m_blackPoint, value, QStringLiteral("blackPoint"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustBlackPoint(ref, val);
     }, [this]() {
@@ -535,6 +772,9 @@ void ImageDocument::adjustBlackPoint(int value)
 
 void ImageDocument::adjustSaturation(int value)
 {
+    if (queueEdit(QStringLiteral("adjustSaturation"), [this, value]() { adjustSaturation(value); }))
+        return;
+
     if (m_image.isGrayscale()) {
         return;
     }
@@ -548,6 +788,9 @@ void ImageDocument::adjustSaturation(int value)
 
 void ImageDocument::adjustVibrance(int value)
 {
+    if (queueEdit(QStringLiteral("adjustVibrance"), [this, value]() { adjustVibrance(value); }))
+        return;
+
     if (m_image.isGrayscale()) {
         return;
     }
@@ -561,6 +804,9 @@ void ImageDocument::adjustVibrance(int value)
 
 void ImageDocument::adjustWarmth(int value)
 {
+    if (queueEdit(QStringLiteral("adjustWarmth"), [this, value]() { adjustWarmth(value); }))
+        return;
+
     applyTrackedAdjustment(m_warmth, value, QStringLiteral("warmth"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustWarmth(ref, val);
     }, [this]() {
@@ -570,6 +816,9 @@ void ImageDocument::adjustWarmth(int value)
 
 void ImageDocument::adjustTint(int value)
 {
+    if (queueEdit(QStringLiteral("adjustTint"), [this, value]() { adjustTint(value); }))
+        return;
+
     applyTrackedAdjustment(m_tint, value, QStringLiteral("tint"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustTint(ref, val);
     }, [this]() {
@@ -579,6 +828,9 @@ void ImageDocument::adjustTint(int value)
 
 void ImageDocument::adjustHue(int value)
 {
+    if (queueEdit(QStringLiteral("adjustHue"), [this, value]() { adjustHue(value); }))
+        return;
+
     if(value == m_hue)
         return;
 
@@ -601,15 +853,21 @@ void ImageDocument::adjustHue(int value)
 
     const auto command = new TransformCommand(m_image, transformation, undoCallback);
 
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
-    Q_EMIT hueChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        Q_EMIT hueChanged();
+        return true;
+    });
 }
 
 void ImageDocument::adjustGamma(int value)
 {
+    if (queueEdit(QStringLiteral("adjustGamma"), [this, value]() { adjustGamma(value); }))
+        return;
+
     // if(m_image.isGrayscale())
     //     return;
 
@@ -632,15 +890,21 @@ void ImageDocument::adjustGamma(int value)
 
     const auto command = new TransformCommand(m_image, transformation, undoCallback);
 
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
-    Q_EMIT gammaChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        Q_EMIT gammaChanged();
+        return true;
+    });
 }
 
 void ImageDocument::adjustSharpness(int value)
 {
+    if (queueEdit(QStringLiteral("adjustSharpness"), [this, value]() { adjustSharpness(value); }))
+        return;
+
     applyTrackedAdjustment(m_sharpness, value, QStringLiteral("sharpness"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustSharpness(ref, val);
     }, [this]() {
@@ -650,6 +914,9 @@ void ImageDocument::adjustSharpness(int value)
 
 void ImageDocument::adjustDefinition(int value)
 {
+    if (queueEdit(QStringLiteral("adjustDefinition"), [this, value]() { adjustDefinition(value); }))
+        return;
+
     applyTrackedAdjustment(m_definition, value, QStringLiteral("definition"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustDefinition(ref, val);
     }, [this]() {
@@ -659,6 +926,9 @@ void ImageDocument::adjustDefinition(int value)
 
 void ImageDocument::adjustNoiseReduction(int value)
 {
+    if (queueEdit(QStringLiteral("adjustNoiseReduction"), [this, value]() { adjustNoiseReduction(value); }))
+        return;
+
     applyTrackedAdjustment(m_noiseReduction, value, QStringLiteral("noiseReduction"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustNoiseReduction(ref, val);
     }, [this]() {
@@ -668,6 +938,9 @@ void ImageDocument::adjustNoiseReduction(int value)
 
 void ImageDocument::adjustVignette(int value)
 {
+    if (queueEdit(QStringLiteral("adjustVignette"), [this, value]() { adjustVignette(value); }))
+        return;
+
     applyTrackedAdjustment(m_vignette, value, QStringLiteral("vignette"), [val = value](QImage &ref) -> QImage {
         return Trans::adjustVignette(ref, val);
     }, [this]() {
@@ -677,6 +950,9 @@ void ImageDocument::adjustVignette(int value)
 
 void ImageDocument::adjustThreshold(int value)
 {
+    if (queueEdit(QStringLiteral("adjustThreshold"), [this, value]() { adjustThreshold(value); }))
+        return;
+
     // if(m_image.isGrayscale())
     //     return;
 
@@ -699,15 +975,21 @@ void ImageDocument::adjustThreshold(int value)
 
     const auto command = new TransformCommand(m_image, transformation, undoCallback);
 
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
-    Q_EMIT thresholdChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        Q_EMIT thresholdChanged();
+        return true;
+    });
 }
 
 void ImageDocument::adjustGaussianBlur(int value)
 {
+    if (queueEdit(QStringLiteral("adjustGaussianBlur"), [this, value]() { adjustGaussianBlur(value); }))
+        return;
+
     if(value == m_gaussianBlur)
         return;
 
@@ -725,31 +1007,46 @@ void ImageDocument::adjustGaussianBlur(int value)
     };
 
     const auto command = new TransformCommand(m_image, transformation, undoCallback);
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
-    Q_EMIT gaussianBlurChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        Q_EMIT gaussianBlurChanged();
+        return true;
+    });
 }
 
 void ImageDocument::toGray()
 {
+    if (queueEdit(QString(), [this]() { toGray(); }))
+        return;
+
     const auto command = new TransformCommand(m_image, &Trans::toGray, nullptr);
 
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::toBW()
 {
+    if (queueEdit(QString(), [this]() { toBW(); }))
+        return;
+
     const auto command = new TransformCommand(m_image, &Trans::toBlackAndWhite, nullptr);
 
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::addVignette()
@@ -759,6 +1056,9 @@ void ImageDocument::addVignette()
 
 void ImageDocument::applyColorPreset(const QString &preset)
 {
+    if (queueEdit(QString(), [this, preset]() { applyColorPreset(preset); }))
+        return;
+
     const auto presetKey = preset.trimmed().toLower();
 
     const std::function<QImage(QImage &)> transformation = [presetKey](QImage &ref) -> QImage
@@ -829,10 +1129,13 @@ void ImageDocument::applyColorPreset(const QString &preset)
     };
 
     const auto command = new TransformCommand(m_image, transformation, nullptr);
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 auto borderTrans(int thickness, const QColor &color, QImage &ref)
@@ -842,21 +1145,28 @@ auto borderTrans(int thickness, const QColor &color, QImage &ref)
 
 void ImageDocument::addBorder(int thickness, const QColor &color)
 {
-    auto transformation = [&](QImage &ref) -> QImage
+    if (queueEdit(QString(), [this, thickness, color]() { addBorder(thickness, color); }))
+        return;
+
+    auto transformation = [thickness, color](QImage &ref) -> QImage
     {
         return Trans::addBorder(ref, thickness, color);
     };
 
     const auto command = new TransformCommand(m_image, transformation, nullptr);
 
-    m_image = command->redo(m_originalImage);
-    pushCommand(command);
-    setEdited(true);
-    Q_EMIT imageChanged();
+    runCommand(command, m_originalImage, [this](Command *command, const QImage &image) {
+        m_image = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::applyChanges()
 {
+    finishPendingEdits();
     resetValues();
 
     m_originalImage = m_image;
@@ -1054,20 +1364,20 @@ void ImageDocument::resetValues()
 
 bool ImageDocument::changesApplied() const
 {
-    return m_changesApplied;
+    return m_changesApplied && !hasPendingEdits();
 }
 
 bool ImageDocument::changesSaved() const
 {
-    return m_changesSaved;
+    return m_changesSaved && !hasPendingEdits();
 }
 
 bool ImageDocument::canUndo() const
 {
-    return !m_undos.isEmpty();
+    return !m_undos.isEmpty() || hasPendingEdits();
 }
 
 bool ImageDocument::canRedo() const
 {
-    return !m_redos.isEmpty();
+    return !m_redos.isEmpty() && !hasPendingEdits();
 }

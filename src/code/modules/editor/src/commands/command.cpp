@@ -24,3 +24,15 @@ QVariant Command::getPropertyValue(const QString &key)
 {
     return m_properties.value(key);
 }
+
+void Command::collectImageStorage(QHash<quintptr, qint64> &storage) const
+{
+    const auto add = [&storage](const QImage &image) {
+        if (!image.isNull())
+            storage.insert(quintptr(image.constBits()), image.sizeInBytes());
+    };
+    add(sourceImage());
+    for (const auto &value : m_properties)
+        if (value.metaType().id() == QMetaType::QImage)
+            add(value.value<QImage>());
+}

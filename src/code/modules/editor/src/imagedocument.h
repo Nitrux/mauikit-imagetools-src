@@ -9,9 +9,12 @@
 #include <QImage>
 #include <QObject>
 #include <QStack>
+#include <QFutureWatcher>
 #include <QUrl>
 #include <QColor>
 #include <functional>
+#include <atomic>
+#include <memory>
 #include <QtQmlIntegration/qqmlintegration.h>
 
 #include "commands/command.h"
@@ -46,6 +49,7 @@ class ImageDocument : public QObject
 
     Q_PROPERTY(QUrl path READ path WRITE setPath NOTIFY pathChanged)
     Q_PROPERTY(QImage image READ image NOTIFY imageChanged)
+    Q_PROPERTY(qint64 retainedImageBytes READ retainedImageBytes NOTIFY retainedImageBytesChanged)
     Q_PROPERTY(bool edited READ edited NOTIFY editedChanged)
     Q_PROPERTY(bool changesApplied READ changesApplied NOTIFY changesAppliedChanged)
     Q_PROPERTY(bool changesSaved READ changesSaved NOTIFY changesSavedChanged)
@@ -77,7 +81,7 @@ class ImageDocument : public QObject
 
 public:
     ImageDocument(QObject *parent = nullptr);
-    // ~ImageDocument() override = default;
+    ~ImageDocument() override;
 
     /**
      * The image was is displayed. This propriety is updated when the path change
@@ -86,6 +90,7 @@ public:
      * @see imageChanged
      */
     QImage image() const;
+    qint64 retainedImageBytes() const;
 
     /**
      * This propriety store if the document was changed or not.
@@ -217,6 +222,7 @@ public:
 Q_SIGNALS:
     void pathChanged(const QUrl &url);
     void imageChanged();
+    void retainedImageBytesChanged();
     void editedChanged();
     void exposureChanged();
     void brillianceChanged();
@@ -247,6 +253,26 @@ Q_SIGNALS:
     void canRedoChanged();
 
 private:
+    bool queueEdit(const QString &key, std::function<void()> operation);
+    void startNextEdit();
+    void finishPendingEdits();
+    void notifyPendingEdits();
+    bool hasPendingEdits() const;
+    void finishImageLoad(QFutureWatcher<QImage> *watcher);
+    void finishCommand(QFutureWatcher<QImage> *watcher);
+    void runCommand(Command *command, QImage source,
+                    std::function<bool(Command *, const QImage &)> publish,
+                    bool premultiplied = false, bool identity = false);
+    QList<QPair<QString, std::function<void()>>> m_pendingEdits;
+    QFutureWatcher<QImage> *m_imageLoadWatcher = nullptr;
+    QFutureWatcher<QImage> *m_commandWatcher = nullptr;
+    std::function<void(const QImage &)> m_publishCommand;
+    bool m_dispatchingEdit = false;
+    bool m_publishingCommand = false;
+    void startPendingImageLoad();
+    bool m_imageLoadRunning = false;
+    bool m_imageLoadPending = false;
+    std::shared_ptr<std::atomic_bool> m_imageLoadCancel;
     QUrl m_path;
     QStack<Command *> m_undos;
     QStack<Command *> m_redos;
@@ -254,7 +280,7 @@ private:
     QImage m_image;
     QImage m_originalImage;
     QImage m_transformBaseImage;
-    bool m_edited;
+    bool m_edited = false;
     int m_exposure = 0;
     int m_brilliance = 0;
     int m_highlights = 0;

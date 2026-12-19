@@ -25,6 +25,8 @@ public:
 
     QImage undo(QImage image) override;
 
+    QImage sourceImage() const override { return m_image; }
+
 private:
     QImage m_image;
     QSize m_resizeSize;

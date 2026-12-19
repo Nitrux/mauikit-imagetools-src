@@ -46,7 +46,8 @@ target_link_libraries(MauiKitImageToolsEditor${MAUI_MAJOR_VERSION}
     PRIVATE
     OpenCVLib
     Qt6::Quick
-    Qt6::Core)
+    Qt6::Core
+    Qt6::Concurrent)
 
 # install(FILES
 #     ${headers}

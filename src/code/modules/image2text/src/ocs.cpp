@@ -1,5 +1,11 @@
 #include "ocs.h"
 #include <QImage>
+#include <QCache>
+#include <QDataStream>
+#include <QFileInfo>
+#include <QDateTime>
+#include <QMutex>
+#include <QMutexLocker>
 #include <QDebug>
 #include <QtConcurrent>
 #include <QFutureWatcher>
@@ -18,7 +24,8 @@
 #include <convertimage.hpp>
 #include <cvmatandqimage.h>
 
-static QMap<QString, QMap<OCS::BoxType, TextBoxes>> OCRCache;
+static QCache<QByteArray, QByteArray> OCRCache(8 * 1024); // KiB of serialized results
+static QMutex OCRCacheMutex;
 
 namespace
 {
@@ -378,9 +385,25 @@ void OCS::getTextAsync()
         return Res{{Word, wordBoxes}, {Line, lineBoxes}, {Paragraph, paragraphBoxes}};
     };    
 
-    if(OCRCache.contains(m_filePath))
+    const QFileInfo sourceInfo(fileUrl.toLocalFile());
+    const auto sourceSize = sourceInfo.size();
+    const auto sourceModified = sourceInfo.lastModified();
+    QByteArray cacheKey;
+    QDataStream keyStream(&cacheKey, QIODevice::WriteOnly);
+    keyStream << sourceInfo.absoluteFilePath() << sourceSize << sourceModified
+              << int(levels) << whiteList << blackList << int(segMode)
+              << preprocessImage << confidenceThreshold << QString::fromStdString(languages);
+    QByteArray cached;
     {
-        auto res =  OCRCache[m_filePath];
+        QMutexLocker locker(&OCRCacheMutex);
+        if (const auto *entry = OCRCache.object(cacheKey))
+            cached = *entry;
+    }
+    if (!cached.isEmpty())
+    {
+        Res res;
+        QDataStream stream(cached);
+        stream >> res;
         m_wordBoxes = res[Word];
         m_lineBoxes = res[Line];
         m_paragraphBoxes = res[Paragraph];
@@ -393,7 +416,7 @@ void OCS::getTextAsync()
     {
         m_requestRunning = true;
         auto watcher = new QFutureWatcher<Res>(this);
-        connect(watcher, &QFutureWatcher<Res>::finished, this, [this, watcher, revision, url = m_filePath]()
+        connect(watcher, &QFutureWatcher<Res>::finished, this, [this, watcher, revision, cacheKey, sourceSize, sourceModified, fileUrl, url = m_filePath]()
                 {
                     const Res res = watcher->result();
                     watcher->deleteLater();
@@ -406,6 +429,12 @@ void OCS::getTextAsync()
 
                     if (revision != m_requestRevision || url != m_filePath)
                         return;
+                    const QFileInfo currentInfo(fileUrl.toLocalFile());
+                    if (currentInfo.size() != sourceSize || currentInfo.lastModified() != sourceModified)
+                    {
+                        getTextAsync();
+                        return;
+                    }
 
                     m_wordBoxes = res[Word];
                     m_lineBoxes = res[Line];
@@ -416,7 +445,18 @@ void OCS::getTextAsync()
                     m_ready = true;
                     Q_EMIT readyChanged();
 
-                    OCRCache.insert(url, res);
+                    if (currentInfo.size() == sourceSize && currentInfo.lastModified() == sourceModified)
+                    {
+                        QByteArray encoded;
+                        QDataStream stream(&encoded, QIODevice::WriteOnly);
+                        stream << res;
+                        const auto cost = (encoded.size() + cacheKey.size() + 1023) / 1024;
+                        if (cost <= 8 * 1024)
+                        {
+                            QMutexLocker locker(&OCRCacheMutex);
+                            OCRCache.insert(cacheKey, new QByteArray(std::move(encoded)), int(qMax<qsizetype>(1, cost)));
+                        }
+                    }
                 });
 
         QFuture<Res> future = QtConcurrent::run(func, fileUrl, levels);

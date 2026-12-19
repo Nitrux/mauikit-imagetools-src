@@ -16,6 +16,8 @@ public:
     QImage redo(QImage image) override;
     QImage undo(QImage image) override;
 
+    QImage sourceImage() const override { return m_image; }
+
 private:
     QImage m_image;
     std::function<QImage(QImage &)> m_transform;

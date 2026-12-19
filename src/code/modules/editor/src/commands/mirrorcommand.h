@@ -23,6 +23,8 @@ public:
 
     QImage undo(QImage image) override;
 
+    QImage sourceImage() const override { return m_image; }
+
 private:
     bool m_horizontal;
     bool m_vertical;
