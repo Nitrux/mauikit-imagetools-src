@@ -8,6 +8,9 @@
 #pragma once
 
 #include <QImage>
+#include <QPainterPath>
+#include <QPen>
+#include "imagedocument.h"
 #include <QQuickPaintedItem>
 #include <QtQmlIntegration/qqmlintegration.h>
 
@@ -73,6 +76,14 @@ public:
     /** Sets the mode used to fit or repeat the image. */
     void setFillMode(FillMode mode);
 
+    enum Tool { Off, Pen, Highlight, Text, Rectangle, Ellipse, Arrow };
+    Q_ENUM(Tool)
+
+    Q_INVOKABLE void beginAnnotation(Tool tool, QPointF point, QColor color);
+    Q_INVOKABLE void extendAnnotation(QPointF point);
+    Q_INVOKABLE void finishAnnotation(ImageDocument *document, const QString &text);
+    Q_INVOKABLE void cancelAnnotation();
+
     void paint(QPainter *painter) override;
 
     /** Returns whether no source image is set. */
@@ -93,6 +104,11 @@ protected:
     void geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry) override;
 
 private:
+    QPainterPath annotationPath() const;
+    Tool m_tool = Off;
+    QPointF m_start;
+    QPainterPath m_path;
+    QPen m_pen;
     QImage m_image;
     bool m_smooth;
     FillMode m_fillMode;

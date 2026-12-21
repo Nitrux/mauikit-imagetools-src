@@ -12,6 +12,7 @@
 #include <QFutureWatcher>
 #include <QUrl>
 #include <QColor>
+#include <QPainterPath>
 #include <functional>
 #include <atomic>
 #include <memory>
@@ -115,6 +116,7 @@ public:
      */
     Q_INVOKABLE void rotate(int angle);
     Q_INVOKABLE void transform(int mode, int angle);
+    void annotate(const QPainterPath &path, const QColor &color);
 
     /**
      * Mirror the image.

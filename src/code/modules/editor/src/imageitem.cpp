@@ -69,6 +69,75 @@ void ImageItem::setFillMode(ImageItem::FillMode mode)
     Q_EMIT fillModeChanged();
 }
 
+void ImageItem::beginAnnotation(Tool tool, QPointF point, QColor color)
+{
+    m_tool = tool;
+    m_start = point;
+    m_path = QPainterPath(point);
+    const auto stroke = qMax(1.0, qMin(nativeWidth(), nativeHeight()) / 300.0);
+    const bool highlight = tool == Highlight;
+    if (highlight)
+        color.setAlpha(110);
+    m_pen = QPen(color, highlight ? stroke * 6 : stroke, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+}
+
+void ImageItem::extendAnnotation(QPointF point)
+{
+    if (m_tool == Pen || m_tool == Highlight) {
+        m_path.lineTo(point);
+    } else {
+        m_path = QPainterPath();
+        const auto bounds = QRectF(m_start, point).normalized();
+        if (m_tool == Rectangle)
+            m_path.addRect(bounds);
+        else if (m_tool == Ellipse)
+            m_path.addEllipse(bounds);
+        else if (m_tool == Arrow) {
+            QLineF line(point, m_start);
+            m_path.moveTo(m_start);
+            m_path.lineTo(point);
+            line.setLength(qMin(line.length() / 2, m_pen.widthF() * 6));
+            line.setAngle(line.angle() + 30);
+            m_path.lineTo(line.p2());
+            line.setAngle(line.angle() - 60);
+            m_path.moveTo(point);
+            m_path.lineTo(line.p2());
+        }
+    }
+    update();
+}
+
+QPainterPath ImageItem::annotationPath() const
+{
+    if (m_tool == Text)
+        return m_path;
+    if (m_path.isEmpty() && (m_tool == Pen || m_tool == Highlight)) {
+        QPainterPath dot;
+        dot.addEllipse(m_start, m_pen.widthF() / 2, m_pen.widthF() / 2);
+        return dot;
+    }
+    return QPainterPathStroker(m_pen).createStroke(m_path);
+}
+
+void ImageItem::finishAnnotation(ImageDocument *document, const QString &text)
+{
+    if (m_tool == Text) {
+        QFont font;
+        font.setPixelSize(qRound(m_pen.widthF() * 8));
+        m_path.addText(m_start, font, text);
+    }
+    if (document && m_tool != Off)
+        document->annotate(annotationPath(), m_pen.color());
+    cancelAnnotation();
+}
+
+void ImageItem::cancelAnnotation()
+{
+    m_tool = Off;
+    m_path = QPainterPath();
+    update();
+}
+
 void ImageItem::paint(QPainter *painter)
 {
     if (m_image.isNull()) {
@@ -92,6 +161,13 @@ void ImageItem::paint(QPainter *painter)
         painter->drawImage(m_paintedRect, m_image, m_image.rect());
     }
 
+    if (m_tool != Off) {
+        painter->setClipRect(m_paintedRect);
+        painter->translate(m_paintedRect.topLeft());
+        painter->scale(qreal(paintedWidth()) / nativeWidth(), qreal(paintedHeight()) / nativeHeight());
+        painter->setRenderHint(QPainter::Antialiasing);
+        painter->fillPath(annotationPath(), m_pen.color());
+    }
     painter->restore();
 }
 

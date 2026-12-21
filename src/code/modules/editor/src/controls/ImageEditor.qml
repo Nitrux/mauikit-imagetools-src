@@ -253,8 +253,138 @@ Maui.Page
         {
             bottomPadding: 10
             topPadding: 10
+        },
+
+        Repeater
+        {
+            id: annotationTool
+            property int selectedTool: ITE.ImageItem.Off
+            readonly property bool active: selectedTool !== ITE.ImageItem.Off
+            model: [
+                { tool: ITE.ImageItem.Pen, icon: "draw-freehand", label: i18nd("mauikitimagetools", "Freehand") },
+                { tool: ITE.ImageItem.Highlight, icon: "draw-highlight", label: i18nd("mauikitimagetools", "Highlight") },
+                { tool: ITE.ImageItem.Text, icon: "draw-text", label: i18nd("mauikitimagetools", "Text") },
+                { tool: ITE.ImageItem.Rectangle, icon: "draw-rectangle", label: i18nd("mauikitimagetools", "Rectangle") },
+                { tool: ITE.ImageItem.Ellipse, icon: "draw-circle", label: i18nd("mauikitimagetools", "Ellipse") },
+                { tool: ITE.ImageItem.Arrow, icon: "draw-arrow", label: i18nd("mauikitimagetools", "Arrow") }
+            ]
+
+            property color drawingColor: "#dc232d"
+            property color highlightColor: "#ffe600"
+            readonly property color activeColor: selectedTool === ITE.ImageItem.Highlight ? highlightColor : drawingColor
+
+            delegate: Maui.ToolButtonMenu
+            {
+                id: toolButton
+                required property var modelData
+                readonly property bool highlighter: modelData.tool === ITE.ImageItem.Highlight
+                enabled: !editImage.null && !cropAction.checked
+                icon.name: modelData.icon
+                text: modelData.label
+                checked: annotationTool.selectedTool === modelData.tool || menu.visible
+                ToolTip.text: text
+                ToolTip.visible: hovered && !menu.visible
+
+                menu.parent: toolButton
+                menu.width: Math.min(control.width, swatches.rowWidth + 2 * Maui.Style.contentMargins)
+                menu.closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+                onPressed: {
+                    if (menu.visible)
+                        selectTool(false)
+                }
+                menu.onAboutToShow: {
+                    toolButton.selectTool(true)
+                    toolButton.menu.x = 0
+                    toolButton.menu.y = toolButton.height
+                    hexColor.text = String(highlighter ? annotationTool.highlightColor : annotationTool.drawingColor)
+                }
+
+                function selectTool(selected) {
+                    editImage.cancelAnnotation()
+                    annotationTool.selectedTool = selected ? modelData.tool : ITE.ImageItem.Off
+                    if (selected)
+                        _transformSideBarView.sideBar.close()
+                }
+
+                function pick(color) {
+                    if (highlighter)
+                        annotationTool.highlightColor = color
+                    else
+                        annotationTool.drawingColor = color
+                    close()
+                }
+
+                ColumnLayout
+                {
+                    width: ListView.view ? ListView.view.width : implicitWidth
+                    spacing: Maui.Style.contentMargins
+
+                    Maui.ColorsRow
+                    {
+                        id: swatches
+                        readonly property real rowWidth: {
+                            let total = 0
+                            for (const swatch of children) {
+                                if (swatch instanceof AbstractButton)
+                                    total += swatch.implicitWidth
+                            }
+                            return total + (colors.length - 1) * spacing
+                        }
+                        Layout.fillWidth: true
+                        onPositioningComplete: {
+                            for (const swatch of visibleChildren) {
+                                if (swatch instanceof AbstractButton)
+                                    swatch.background.border.color = Maui.ColorUtils.brightnessForColor(swatch.color) === Maui.ColorUtils.Light ? "#66000000" : "#66ffffff"
+                            }
+                        }
+                        currentColor: hexColor.text.toLowerCase()
+                        colors: ["#dc232d", "#ff8800", "#ffe600", "#32b643", "#0099ff", "#983be0", "#000000", "#ffffff"]
+                        onColorPicked: (color) => toolButton.pick(color)
+                    }
+
+                    RowLayout
+                    {
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: swatches.childrenRect.width
+                        Layout.alignment: Qt.AlignLeft
+                        spacing: Maui.Style.space.medium
+
+                        Maui.TextField
+                        {
+                            id: hexColor
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            placeholderText: "#RRGGBB"
+                            validator: RegularExpressionValidator { regularExpression: /#[0-9a-fA-F]{6}/ }
+                            onAccepted: toolButton.pick(text)
+                        }
+
+                        Button
+                        {
+                            Layout.minimumWidth: implicitWidth
+                            text: i18nd("mauikitimagetools", "Apply")
+                            display: Button.TextOnly
+                            enabled: hexColor.acceptableInput
+                            onClicked: toolButton.pick(hexColor.text)
+                        }
+                    }
+                }
+            }
         }
     ]
+
+    StackView.onDeactivating: {
+        for (let i = 0; i < annotationTool.count; ++i)
+            annotationTool.itemAt(i).close()
+    }
+
+    Maui.InputDialog
+    {
+        id: annotationText
+        title: i18nd("mauikitimagetools", "Add text")
+        onFinished: (text) => editImage.finishAnnotation(imageDoc, text)
+        onRejected: editImage.cancelAnnotation()
+    }
 
     footBar.middleContent: []
     footBar.rightContent: []
@@ -377,6 +507,36 @@ Maui.Page
                 debugCursorX = -1
                 debugCursorY = -1
             }
+        }
+
+        MouseArea
+        {
+            enabled: annotationTool.active && width > 0 && height > 0
+            anchors.centerIn: parent
+            width: editImage.paintedWidth
+            height: editImage.paintedHeight
+            cursorShape: Qt.CrossCursor
+            preventStealing: true
+
+            function imagePoint(mouse) {
+                return Qt.point(mouse.x * editImage.nativeWidth / width,
+                                mouse.y * editImage.nativeHeight / height)
+            }
+
+            onPressed: (mouse) => editImage.beginAnnotation(annotationTool.selectedTool, imagePoint(mouse), annotationTool.activeColor)
+            onPositionChanged: (mouse) => {
+                if (pressed)
+                    editImage.extendAnnotation(imagePoint(mouse))
+            }
+            onReleased: (mouse) => {
+                if (annotationTool.selectedTool === ITE.ImageItem.Text) {
+                    annotationText.open()
+                } else {
+                    editImage.extendAnnotation(imagePoint(mouse))
+                    editImage.finishAnnotation(imageDoc, "")
+                }
+            }
+            onCanceled: editImage.cancelAnnotation()
         }
 
         Item
@@ -516,7 +676,7 @@ Maui.Page
 
     Canvas
     {
-        visible: transformAction.checked
+        visible: transformAction.checked && !annotationTool.active
         opacity: 0.15
         z: 1
         anchors.centerIn: editImage
@@ -584,9 +744,9 @@ Maui.Page
     footer: Item
     {
         id: _actionBarFooter
-        visible: _private.currentAction == transformAction && control.ready
+        visible: _private.currentAction == transformAction && control.ready && !annotationTool.active
         width: parent ? parent.width : 0
-        implicitHeight: _actionPane.implicitHeight
+        implicitHeight: _actionPane.implicitHeight + Maui.Style.space.big
         height: implicitHeight
 
         Pane
@@ -747,7 +907,7 @@ Maui.Page
         anchors.fill: parent
         z: cropAction.checked ? -1 : 10
         background: null
-        visible: _private.currentAction === transformAction && control.ready
+        visible: _private.currentAction === transformAction && control.ready && !annotationTool.active
 
         sideBar.preferredWidth: Math.min(width * (height > width ? 0.84 : 0.38), Maui.Style.units.gridUnit * 24)
         sideBar.minimumWidth: Maui.Style.units.gridUnit * 14

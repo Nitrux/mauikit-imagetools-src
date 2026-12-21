@@ -13,6 +13,7 @@
 #include "commands/transformcommand.h"
 #include <QDebug>
 #include <QImageReader>
+#include <QPainter>
 #include <QFutureWatcher>
 #include <QtConcurrent>
 #include <QtMath>
@@ -296,6 +297,11 @@ void ImageDocument::tagAdjustmentState(Command *command, const QString &key, int
 
 void ImageDocument::restoreCommandState(Command *command, bool redoState)
 {
+    if (command->hasProperty(QStringLiteral("annotationBase"))) {
+        m_transformBaseImage = redoState ? m_image : command->getPropertyValue(QStringLiteral("annotationBase")).value<QImage>();
+        if (!redoState)
+            m_originalImage = command->getPropertyValue(QStringLiteral("annotationOriginal")).value<QImage>();
+    }
     if (command->hasProperty(QStringLiteral("transformMode"))) {
         const int mode = command->getPropertyValue(QStringLiteral("transformMode")).toInt();
         const QString valueKey = redoState ? QStringLiteral("transformNewValue") : QStringLiteral("transformOldValue");
@@ -604,6 +610,32 @@ void ImageDocument::transform(int mode, int angle)
         Q_EMIT imageChanged();
         return true;
     }, true, identity);
+}
+
+void ImageDocument::annotate(const QPainterPath &path, const QColor &color)
+{
+    if (path.isEmpty() || m_image.isNull())
+        return;
+    if (queueEdit(QString(), [this, path, color]() { annotate(path, color); }))
+        return;
+
+    auto *command = new TransformCommand(m_image, [path, color](QImage &source) {
+        auto result = source.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+        QPainter painter(&result);
+        painter.setRenderHint(QPainter::Antialiasing);
+        painter.fillPath(path, color);
+        painter.end();
+        return result;
+    }, nullptr);
+    command->addProperty(QStringLiteral("annotationBase"), m_transformBaseImage);
+    command->addProperty(QStringLiteral("annotationOriginal"), m_originalImage);
+    runCommand(command, m_image, [this](Command *command, const QImage &image) {
+        m_image = m_originalImage = m_transformBaseImage = image;
+        pushCommand(command);
+        setEdited(true);
+        Q_EMIT imageChanged();
+        return true;
+    });
 }
 
 void ImageDocument::mirror(bool horizontal, bool vertical)
